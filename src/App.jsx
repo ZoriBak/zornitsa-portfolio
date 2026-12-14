@@ -1,0 +1,350 @@
+
+import './App.css'
+import './KotPot.css'
+import { useEffect } from 'react'
+
+function HomePage() {
+  return (
+    <main className="portfolio">
+
+      {/* NAVIGATION */}
+      <nav className="navbar">
+        <a href="#" className="nav-logo">ZB<span>®</span></a>
+
+        <div className="nav-links">
+          <a href="#work">WORK</a>
+          <a href="#about">ABOUT</a>
+          <a href="#contact">CONTACT</a>
+        </div>
+
+        <a className="nav-status" href="mailto:bakzori15@gmail.com">
+          <span className="status-dot" />
+          AVAILABLE FOR INTERNSHIPS
+        </a>
+      </nav>
+
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-meta">
+          <span>INDEPENDENT CREATIVE / BELGIUM</span>
+          <span>PORTFOLIO NO. 001 — 2026</span>
+        </div>
+
+        <div className="hero-copy">
+          <p className="hero-kicker">WELCOME TO MY CREATIVE WORLD <span>↘</span></p>
+          <h1 aria-label="Not here to play it safe">
+            <span className="hero-title-line hero-title-line-one">NOT HERE</span>
+            <span className="hero-title-line hero-title-line-two"><b>TO</b> <em>PLAY</em></span>
+            <span className="hero-title-line hero-title-line-three"><b>IT</b> <i>SAFE.</i></span>
+          </h1>
+          <div className="hero-nameplate">
+            <span>THE CREATIVE BEHIND THE SCREEN</span>
+            <h2>ZORNITSA<br />BAKARDZHIEVA<span>®</span></h2>
+          </div>
+        </div>
+
+        <div className="hero-sticker" aria-label="Ideas in motion, established 2025">
+          <span className="sticker-star" aria-hidden="true">✳</span>
+          <span>IDEAS<br />IN MOTION</span>
+          <small>EST. 2025</small>
+        </div>
+
+        <p className="hero-side-note">THINK DIFFERENT. MAKE SOMETHING.</p>
+      </section>
+
+      {/* MOVING MESSAGE */}
+      <div className="marquee" aria-label="Ideas into experiences">
+        <div className="marquee-track">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <span key={index}>
+              IDEAS INTO EXPERIENCES <b>✳</b> DESIGN WITH PURPOSE <b>✳</b>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* WORK */}
+      <section id="work" className="work-section">
+        <div className="section-heading">
+          <span>01 / SELECTED WORK</span>
+          <span>2025 — 2026</span>
+        </div>
+
+        <h2 className="work-title">
+          MADE WITH<br />
+          <span>INTENTION.</span>
+        </h2>
+
+        <div className="project-grid">
+
+          <a href="/work/kotpot" className="project-card kotpot" aria-label="View the KotPot case study">
+            <div className="project-top">
+              <span>01 / PRODUCT DESIGN</span>
+              <span className="kp-card-arrow">↗</span>
+            </div>
+
+            <div className="kotpot-art" aria-label="KotPot logo and Stewie mascot">
+              <span className="kp-card-orbit kp-orbit-one" />
+              <span className="kp-card-orbit kp-orbit-two" />
+              <span className="kp-card-spark">✳</span>
+              <div className="kp-card-character">
+                <img src="/kotpot/03 - App Screens/kotpot-screen-splash.png" alt="Stewie, KotPot's cheerful mascot" />
+              </div>
+              <div className="kp-card-logo">
+                <img src="/kotpot/01 - Brand & Identity/brand-guideline-logo-clear-space.png" alt="KotPot wordmark from the original brand guidelines" />
+              </div>
+              <span className="art-caption">A LITTLE MORE TOGETHER.</span>
+            </div>
+
+            <div className="project-info">
+              <div>
+                <h3>KotPot<span>®</span></h3>
+                <p>Cooking together. Connecting better.</p>
+              </div>
+              <span className="project-number">01</span>
+            </div>
+
+            <div className="project-tags">
+              <span>UX RESEARCH</span>
+              <span>PRODUCT DESIGN</span>
+              <span>BRANDING</span>
+            </div>
+          </a>
+
+          <article className="project-card nana">
+            <div className="project-top">
+              <span>02 / DIGITAL EXPERIENCE</span>
+              <span>↗</span>
+            </div>
+
+            <div className="nana-art">
+              <span className="nana-word">FEEL<br />BETTER.</span>
+              <div className="nana-orbit orbit-one" />
+              <div className="nana-orbit orbit-two" />
+              <span className="nana-spark">✳</span>
+              <span className="nana-caption">MAKING THE INVISIBLE VISIBLE.</span>
+            </div>
+
+            <div className="project-info">
+              <div>
+                <h3>Nana<span>®</span></h3>
+                <p>Making pain easier to communicate.</p>
+              </div>
+              <span className="project-number">02</span>
+            </div>
+
+            <div className="project-tags">
+              <span>UX/UI DESIGN</span>
+              <span>INTERACTION</span>
+              <span>PROTOTYPING</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="about-section">
+        <div className="about-topline">
+          <span>02 / THE PERSON BEHIND THE PIXELS</span>
+          <span>ABOUT ME</span>
+        </div>
+
+        <div className="about-layout">
+          <h2 className="about-headline">
+            <span>CURIOUS</span>
+            <span>BY NATURE.</span>
+            <em>CREATIVE</em>
+            <span>BY DESIGN.</span>
+          </h2>
+          <div className="about-details">
+            <span className="about-spark" aria-hidden="true">✳</span>
+            <p>
+              I'm Zornitsa, a final-year International Digital
+              Experience Design student at Thomas More University
+              of Applied Sciences in Belgium.
+            </p>
+            <p>
+              I enjoy bringing ideas to life through UX/UI design,
+              product thinking, visual identities and front-end
+              development. I'm interested in the details that make
+              digital experiences feel meaningful.
+            </p>
+            <strong>ALWAYS CURIOUS. ALWAYS CREATING.</strong>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="contact-section">
+        <span className="contact-label">03 / YOUR NEXT CREATIVE INTERN?</span>
+        <span className="contact-star">✳</span>
+
+        <h2>
+          LET'S WORK<br />
+          <span>TOGETHER.</span>
+        </h2>
+
+        <a href="mailto:bakzori15@gmail.com" className="contact-link">
+          BAKZORI15@GMAIL.COM <span>↗</span>
+        </a>
+
+        <p>GOOD IDEAS START WITH A HELLO.</p>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <span>© 2026 ZORNITSA BAKARDZHIEVA</span>
+        <span>DESIGNED WITH INTENTION.</span>
+        <a href="#">BACK TO TOP ↑</a>
+      </footer>
+
+    </main>
+  )
+}
+
+const asset = (folder, filename) => `/kotpot/${folder}/${filename}`
+
+const brandAssets = [
+  ['Moodboard', 'kotpot-brand-moodboard.png', '01 - Brand & Identity'],
+  ['Logo exploration', 'kotpot-logo-exploration.png', '01 - Brand & Identity'],
+  ['Logo clear space', 'brand-guideline-logo-clear-space.png', '01 - Brand & Identity'],
+  ['Secondary logo', 'brand-guideline-secondary-logo.png', '01 - Brand & Identity'],
+]
+
+const mascotAssets = [
+  ['First sketches', 'kotpot-mascot-initial-sketches.png', '02 - Mascot & Illustrations'],
+  ['Character studies', 'mascot-character-sketches.png', '02 - Mascot & Illustrations'],
+  ['Stewie pose library', 'kotpot-stewie-mascot-poses.png', '02 - Mascot & Illustrations'],
+]
+
+const processAssets = [
+  ['Naming exploration', 'brand-name-exploration.png'],
+  ['Early mascot concepts', 'mascot-initial-concepts.png'],
+  ['Stewie poses and decorative language', 'stewie-mascot-poses-and-decor.png'],
+  ['Recipe creation wireframes', 'app-recipe-creation-wireframes.png'],
+  ['App structure explorations', 'app-final-design-wireframes.png'],
+]
+
+const processStages = [
+  ['01', 'NAMING / BRAND', 'A name with a shared spirit', 'Exploring names that feel social, memorable, and rooted in the idea of a shared pot.', 'process-name'],
+  ['02', 'CHARACTER / CONCEPTS', 'Finding Stewie', 'Early character directions explore how KotPot could feel warm, expressive, and easy to approach.', 'process-character'],
+  ['03', 'ILLUSTRATION / WORLD', 'Building his world', 'Pose and decor studies develop a flexible visual language around the final mascot.', 'process-world'],
+  ['04', 'INTERACTION / EXPLORATION', 'Testing a creation flow', 'Recipe-creation wireframes are an early design exploration, not final platform functionality.', 'process-recipe'],
+  ['05', 'PRODUCT / STRUCTURE', 'Shaping the app', 'Screen structure and interface iterations bring the shared cooking experience into focus.', 'process-app']
+]
+
+const screenAssets = [
+  ['01', 'Splash', 'kotpot-screen-splash.png', 'A warm first hello establishes the world and personality of KotPot.'],
+  ['02', 'Welcome', 'kotpot-screen-welcome.png', 'An inviting introduction frames cooking together as a way to meet people.'],
+  ['03', 'Theme of the month', 'kotpot-screen-theme-of-the-month.png', 'A shared monthly prompt gives students an easy reason to join in.'],
+  ['04', 'Discover', 'kotpot-screen-discover-empty.png', 'The discovery state makes room for sessions and community activity to grow.'],
+  ['05', 'Published session', 'kotpot-screen-session-published.png', 'A clear confirmation celebrates taking the first step and sharing a session.'],
+]
+
+function ImageFigure({ src, alt, className = '', loading = 'lazy', width, height }) {
+  return <figure className={`case-figure ${className}`}><img src={src} alt={alt} loading={loading} width={width} height={height} /></figure>
+}
+
+function CaseHeader() {
+  return <header className="case-nav"><a href="/#work" className="case-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="case-mark">ZB<span>®</span></a><a href="#case-outcome" className="case-nav-next">JUMP TO OUTCOME ↘</a></header>
+}
+
+function KotPotCaseStudy() {
+  useEffect(() => {
+    const nodes = document.querySelectorAll('.kotpot-page .reveal')
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach((node) => node.classList.add('is-visible'))
+      return undefined
+    }
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      }
+    }), { threshold: 0.12 })
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <main className="kotpot-page">
+      <CaseHeader />
+      <section className="case-hero">
+        <div className="case-hero-meta"><span>INDEPENDENT STUDENT PROJECT / 2025—26</span><span>PRODUCT · BRAND · UX/UI</span></div>
+        <p className="case-kicker">A LITTLE MORE TOGETHER <span>✳</span> 01 / SELECTED WORK</p>
+        <h1>KOT<span>POT</span><sup>®</sup></h1>
+        <div className="case-hero-bottom">
+          <p className="case-deck">Cooking together.<br /><em>Connecting better.</em></p>
+          <p className="case-intro">A student cooking-together platform that turns a shared meal into an easy way to connect, belong, and make campus life feel a little closer.</p>
+        </div>
+        <div className="case-hero-art" aria-label="Stewie and the KotPot identity">
+          <span className="hero-art-shape hero-art-shape-one" /><span className="hero-art-shape hero-art-shape-two" />
+          <ImageFigure src={asset('02 - Mascot & Illustrations', 'kotpot-stewie-mascot-poses.png')} alt="High-resolution original Stewie mascot poses" loading="eager" width={14890} height={4934} />
+          <span className="hero-art-sticker">GOOD FOOD<br />GOOD PEOPLE</span><span className="hero-art-caption">A SHARED TABLE IS A GOOD PLACE TO START.</span>
+        </div>
+        <div className="case-facts"><span><b>MY ROLE</b>Product design · brand identity · UX/UI</span><span><b>WHO IT'S FOR</b>Students looking to cook and connect</span><span><b>FOCUS</b>Making shared cooking feel approachable</span></div>
+      </section>
+
+      <section className="case-idea reveal" id="the-idea">
+        <div className="case-section-label"><span>01 / THE IDEA</span><span>MORE THAN A MEAL</span></div>
+        <div className="idea-layout"><h2>GOOD FOOD.<br /><i>GOOD PEOPLE.</i></h2><div className="idea-copy"><span className="idea-star">✳</span><p>Starting university can mean new places and new faces. KotPot gives students a low-pressure way to meet around something familiar: making and sharing food.</p><p>The product is a social cooking platform. It helps people find and join shared cooking sessions, so the connection is the main ingredient.</p><strong>COOK TOGETHER. FEEL AT HOME.</strong></div></div>
+        <div className="idea-ribbon"><span>MEET AROUND THE TABLE <b>✳</b> MAKE SOMETHING TOGETHER <b>✳</b> MAKE CAMPUS FEEL CLOSER <b>✳</b> </span></div>
+      </section>
+
+      <section className="case-brand reveal" id="brand-identity">
+        <div className="case-section-label"><span>02 / BRAND IDENTITY</span><span>WARM, OPEN, PLAYFUL</span></div>
+        <div className="section-title-row"><h2>A TABLE<br />WITH <i>CHARACTER.</i></h2><p>The identity brings a welcoming energy to the product. A bold wordmark, expressive shapes, and a warm, food-inspired palette make KotPot feel friendly from the first glance.</p></div>
+        <div className="brand-gallery">
+          <div className="brand-mood reveal"><ImageFigure src={asset(brandAssets[0][2], brandAssets[0][1])} alt="KotPot moodboard showing the project's visual direction" /><span>THE VISUAL STARTING POINT <b>01</b></span></div>
+          <div className="brand-logo reveal"><ImageFigure src={asset(brandAssets[1][2], brandAssets[1][1])} alt="KotPot logo exploration and wordmark development" /><span>WORDMARK EXPLORATION <b>02</b></span></div>
+          <div className="brand-guides reveal"><ImageFigure src={asset(brandAssets[2][2], brandAssets[2][1])} alt="KotPot primary logo clear space guideline" /><ImageFigure src={asset(brandAssets[3][2], brandAssets[3][1])} alt="KotPot secondary logo guideline" /><span>CONSISTENCY, AT EVERY SIZE <b>03</b></span></div>
+        </div>
+        <div className="brand-palette"><span>THE KOTPOT PALETTE</span>{[['STEWIE YELLOW','#F7C547'],['KOT BLUE','#426BC2'],['COCOA','#432F2F'],['STEWIE NAPKIN','#41BDDB']].map(([name,color])=><div className="swatch" key={name}><i style={{backgroundColor:color}}/><span>{name}<small>{color}</small></span></div>)}</div>
+      </section>
+
+      <section className="case-stewie reveal" id="stewie">
+        <div className="case-section-label"><span>03 / MEET STEWIE</span><span>THE FRIENDLY FACE OF KOTPOT</span></div>
+        <div className="stewie-heading"><span className="stewie-stamp">YOUR<br />TABLE<br />MATE</span><h2>MEET<br /><i>STEWIE.</i></h2><p>A playful mascot gives the brand a welcoming companion: expressive, memorable, and ready to make joining in feel less intimidating.</p></div>
+        <div className="stewie-sketch-grid">
+          <div className="sketch-one"><ImageFigure src={asset(mascotAssets[0][2], mascotAssets[0][1])} alt="Early KotPot mascot sketches" /><span>01 / FIRST THOUGHTS</span></div>
+          <div className="sketch-two"><ImageFigure src={asset(mascotAssets[1][2], mascotAssets[1][1])} alt="Character sketch variations for the KotPot mascot" /><span>02 / FINDING HIS FORM</span></div>
+        </div>
+        <div className="stewie-poses"><ImageFigure src={asset(mascotAssets[2][2], mascotAssets[2][1])} alt="Stewie mascot shown in a wide range of expressive poses" /><span>03 / STEWIE IN HIS ELEMENT <b>✳</b> ALWAYS READY TO JOIN IN</span></div>
+      </section>
+
+      <section className="case-process reveal" id="process">
+        <div className="case-section-label"><span>04 / THE DESIGN PROCESS</span><span>FROM A NAME TO A SHARED EXPERIENCE</span></div>
+        <div className="section-title-row process-title"><h2>MADE BY<br />EXPLORING.</h2><p>Ideas took shape through naming, character and interface exploration. Early recipe-creation wireframes are shown as part of that exploration; they are not final KotPot functionality.</p></div>
+        <div className="process-timeline">
+          {processAssets.map(([label, filename], index) => {
+            const [number, category, title, description, layout] = processStages[index]
+            return <article className={`process-item ${layout} reveal`} key={filename}>
+              <div className="process-item-meta"><b>{number}</b><span>{category}</span><i>FIELD NOTE / 0{index + 1}</i></div>
+              <ImageFigure src={asset('04 - Design Process', filename)} alt={`${label} — KotPot design process`} />
+              <div className="process-item-copy"><h3>{title}</h3><p>{description}</p></div>
+            </article>
+          })}
+        </div>
+      </section>
+
+      <section className="case-app reveal" id="app-experience">
+        <div className="case-section-label"><span>05 / THE APP EXPERIENCE</span><span>FIVE MOMENTS, ONE SHARED TABLE</span></div>
+        <div className="section-title-row"><h2>COME ON<br /><i>IN.</i></h2><p>From a warm introduction to a published session, each screen helps students understand the experience and take a comfortable next step toward cooking together.</p></div>
+        <div className="screen-sequence">{screenAssets.map(([number,title,filename,description],index)=><article className={`screen-step screen-step-${index + 1} reveal`} key={filename}><div className="screen-step-heading"><span>{number} / {title}</span><b>↘</b></div><ImageFigure src={asset('03 - App Screens', filename)} alt={`KotPot app screen: ${title}`} /><p>{description}</p></article>)}</div>
+      </section>
+
+      <section className="case-outcome reveal" id="case-outcome">
+        <div className="case-section-label"><span>06 / THE FINAL OUTCOME</span><span>A LITTLE MORE TOGETHER</span></div>
+        <div className="outcome-content"><span className="outcome-burst">✳</span><p className="outcome-eyebrow">ONE PLATFORM. A LOT MORE CONNECTION.</p><h2>MAKE ROOM<br />AT THE <i>TABLE.</i></h2><p className="outcome-copy">KotPot brings its product idea, visual identity, Stewie mascot, and app experience together around one simple belief: sharing the act of cooking can help students feel more connected. The result is a friendly, recognizable platform designed to make that first invitation easier.</p><a href="/#work" className="outcome-link">BACK TO ALL WORK <span>↗</span></a></div>
+        <footer className="case-footer"><a href="/">ZB®</a><span>DESIGNED WITH INTENTION · © 2026</span><a href="/">RETURN TO PORTFOLIO ↑</a></footer>
+      </section>
+    </main>
+  )
+}
+
+function App() {
+  return window.location.pathname.replace(/\/$/, '') === '/work/kotpot' ? <KotPotCaseStudy /> : <HomePage />
+}
+
+export default App

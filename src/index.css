@@ -1,0 +1,55 @@
+
+:root {
+  /* BRAND COLORS */
+  --color-ivory: #F3EDE5;
+  --color-ivory-dark: #E9DFD3;
+
+  --color-burgundy: #702B3D;
+  --color-burgundy-dark: #461A29;
+
+  --color-blush: #F2A9B8;
+  --color-blush-light: #F9DDE3;
+
+  --color-vermilion: #E75A3C;
+  --color-vermilion-dark: #B83C29;
+
+  --color-ink: #242020;
+  --color-ink-muted: #625957;
+  --color-white: #FFFFFF;
+
+  /* SEMANTIC COLORS */
+  --color-success: #347A4B;
+  --color-warning: #B87920;
+  --color-error: #C4443A;
+  --color-info: #5265B5;
+
+  /* THEME */
+  --background-primary: var(--color-ivory);
+  --background-secondary: var(--color-ivory-dark);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --accent-primary: var(--color-burgundy);
+  --accent-secondary: var(--color-vermilion);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
