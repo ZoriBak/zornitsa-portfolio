@@ -5,6 +5,118 @@ import './Nana.css'
 import { useEffect } from 'react'
 
 function HomePage() {
+  useEffect(() => {
+    const root = document.querySelector('.portfolio')
+    if (!root) return undefined
+
+    const navLinks = [...root.querySelectorAll('.nav-links a')]
+    const updateActiveNav = () => {
+      const marker = Math.min(180, window.innerHeight * 0.24)
+      let activeHref = '/'
+
+      ;['work', 'about', 'contact'].forEach((sectionId) => {
+        const section = document.getElementById(sectionId)
+        if (section && section.getBoundingClientRect().top <= marker) {
+          activeHref = `#${sectionId}`
+        }
+      })
+
+      navLinks.forEach((link) => {
+        if (link.getAttribute('href') === activeHref) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+
+    updateActiveNav()
+    window.addEventListener('scroll', updateActiveNav, { passive: true })
+    window.addEventListener('resize', updateActiveNav)
+    window.addEventListener('hashchange', updateActiveNav)
+
+    const revealTargets = [...root.querySelectorAll('[data-editorial-reveal]')]
+    const parallaxTargets = [...root.querySelectorAll('[data-editorial-parallax]')]
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const magneticTargets = [...root.querySelectorAll('.project-card, .about-cv, .contact-link')]
+    const updateMagnet = (event) => {
+      if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      const target = event.target.closest('.project-card, .about-cv, .contact-link')
+      if (!target || !root.contains(target)) return
+      const bounds = target.getBoundingClientRect()
+      const strength = target.matches('.project-card') ? 3 : 5
+      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * strength
+      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * strength
+      target.style.setProperty('--magnet-x', `${x.toFixed(1)}px`)
+      target.style.setProperty('--magnet-y', `${y.toFixed(1)}px`)
+    }
+    const resetMagnet = (event) => {
+      const target = event.target.closest('.project-card, .about-cv, .contact-link')
+      if (target && !target.contains(event.relatedTarget)) {
+        target.style.removeProperty('--magnet-x')
+        target.style.removeProperty('--magnet-y')
+      }
+    }
+
+    root.addEventListener('pointermove', updateMagnet, { passive: true })
+    root.addEventListener('pointerout', resetMagnet)
+
+    const cleanupMagnet = () => {
+      root.removeEventListener('pointermove', updateMagnet)
+      root.removeEventListener('pointerout', resetMagnet)
+      magneticTargets.forEach((target) => {
+        target.style.removeProperty('--magnet-x')
+        target.style.removeProperty('--magnet-y')
+      })
+    }
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((node) => node.classList.add('is-editorial-visible'))
+      return () => {
+        cleanupMagnet()
+        window.removeEventListener('scroll', updateActiveNav)
+        window.removeEventListener('resize', updateActiveNav)
+        window.removeEventListener('hashchange', updateActiveNav)
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-editorial-visible')
+        observer.unobserve(entry.target)
+      }
+    }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
+
+    revealTargets.forEach((node) => observer.observe(node))
+
+    let frame = 0
+    const updateParallax = () => {
+      frame = 0
+      parallaxTargets.forEach((node) => {
+        const bounds = node.getBoundingClientRect()
+        const factor = Number(node.dataset.editorialParallax) || 0.02
+        const offset = Math.max(-18, Math.min(18, (window.innerHeight / 2 - (bounds.top + bounds.height / 2)) * factor))
+        node.style.setProperty('--editorial-parallax-y', `${offset.toFixed(1)}px`)
+      })
+    }
+    const scheduleParallax = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateParallax)
+    }
+
+    scheduleParallax()
+    window.addEventListener('scroll', scheduleParallax, { passive: true })
+    window.addEventListener('resize', scheduleParallax)
+
+    return () => {
+      observer.disconnect()
+      cleanupMagnet()
+      window.removeEventListener('scroll', updateActiveNav)
+      window.removeEventListener('resize', updateActiveNav)
+      window.removeEventListener('hashchange', updateActiveNav)
+      window.removeEventListener('scroll', scheduleParallax)
+      window.removeEventListener('resize', scheduleParallax)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <main className="portfolio">
 
@@ -13,6 +125,20 @@ function HomePage() {
         <a href="#" className="nav-logo">ZB<span>®</span></a>
 
         <div className="nav-links">
+          <a
+            className="nav-home"
+            href="/"
+            onClick={(event) => {
+              if (window.location.pathname.replace(/\/$/, '') === '') {
+                event.preventDefault()
+                window.history.replaceState(null, '', '/')
+                window.scrollTo({
+                  top: 0,
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                })
+              }
+            }}
+          >HOME</a>
           <a href="#work">WORK</a>
           <a href="#about">ABOUT</a>
           <a href="#contact">CONTACT</a>
@@ -26,25 +152,25 @@ function HomePage() {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-meta">
+        <div className="hero-meta" data-editorial-reveal="1">
           <span>INDEPENDENT CREATIVE / BELGIUM</span>
           <span>PORTFOLIO NO. 001 — 2026</span>
         </div>
 
         <div className="hero-copy">
-          <p className="hero-kicker">WELCOME TO MY CREATIVE WORLD <span>↘</span></p>
-          <h1 aria-label="Not here to play it safe">
+          <p className="hero-kicker" data-editorial-reveal="2">WELCOME TO MY CREATIVE WORLD <span>↘</span></p>
+          <h1 data-editorial-reveal="3" aria-label="Not here to play it safe">
             <span className="hero-title-line hero-title-line-one">NOT HERE</span>
             <span className="hero-title-line hero-title-line-two"><b>TO</b> <em>PLAY</em></span>
-            <span className="hero-title-line hero-title-line-three"><b>IT</b> <i>SAFE.</i></span>
+            <span className="hero-title-line hero-title-line-three"><b>IT</b> <i>SAFE<span className="hero-safe-dot">.</span></i></span>
           </h1>
-          <div className="hero-nameplate">
+          <div className="hero-nameplate" data-editorial-reveal="4">
             <span>THE CREATIVE BEHIND THE SCREEN</span>
             <h2>ZORNITSA<br />BAKARDZHIEVA<span>®</span></h2>
           </div>
         </div>
 
-        <div className="hero-sticker" aria-label="Ideas in motion, established 2025">
+        <div className="hero-sticker" data-editorial-reveal="4" data-editorial-parallax="0.025" aria-label="Ideas in motion, established 2025">
           <span className="sticker-star" aria-hidden="true">✳</span>
           <span>IDEAS<br />IN MOTION</span>
           <small>EST. 2025</small>
@@ -67,18 +193,18 @@ function HomePage() {
       {/* WORK */}
       <section id="work" className="work-section">
         <div className="section-heading">
-          <span>01 / SELECTED WORK</span>
-          <span>2025 — 2026</span>
+          <span data-editorial-reveal="1">01 / SELECTED WORK</span>
+          <span data-editorial-reveal="2">2025 — 2026</span>
         </div>
 
-        <h2 className="work-title">
+        <h2 className="work-title" data-editorial-reveal="2">
           MADE WITH<br />
           <span>INTENTION.</span>
         </h2>
 
         <div className="project-grid">
 
-          <a href="/work/kotpot" className="project-card kotpot" aria-label="View the KotPot case study">
+          <a href="/work/kotpot" className="project-card kotpot" data-editorial-reveal="3" aria-label="View the KotPot case study">
             <div className="project-top">
               <span>01 / PRODUCT DESIGN</span>
               <span className="kp-card-arrow">↗</span>
@@ -112,7 +238,7 @@ function HomePage() {
             </div>
           </a>
 
-          <a href="/work/nana" className="project-card nana" aria-label="Open the Nana case study">
+          <a href="/work/nana" className="project-card nana" data-editorial-reveal="4" aria-label="Open the Nana case study">
             <div className="project-top">
               <span>02 / DIGITAL EXPERIENCE</span>
               <span className="nana-card-arrow" aria-hidden="true">↗</span>
@@ -143,18 +269,18 @@ function HomePage() {
 
       {/* ABOUT */}
       <section id="about" className="about-section">
-        <div className="about-topline">
+        <div className="about-topline" data-editorial-reveal="1">
           <span>02 / THE PERSON BEHIND THE PIXELS</span>
           <span>ABOUT ME</span>
         </div>
 
         <div className="about-layout">
-          <div className="about-identity">
+          <div className="about-identity" data-editorial-reveal="2">
             <h2 className="about-headline" aria-label="About me">
               <span>ABOUT</span>
               <em>ME.</em>
             </h2>
-            <div className="about-id-card">
+            <div className="about-id-card" data-editorial-reveal="3" data-editorial-parallax="0.018">
               <div className="about-id-topline"><span>CREATIVE ID / 001</span><span>BE</span></div>
               <strong>ZORNITSA<br />BAKARDZHIEVA</strong>
               <span className="about-id-role">UI/UX &amp; PRODUCT DESIGN</span>
@@ -162,7 +288,7 @@ function HomePage() {
               <span className="about-id-barcode" aria-hidden="true" />
             </div>
           </div>
-          <div className="about-details">
+          <div className="about-details" data-editorial-reveal="3">
             <span className="about-spark" aria-hidden="true">✳</span>
             <p>
               I'm Zornitsa, a final-year International Digital
@@ -178,6 +304,7 @@ function HomePage() {
             <strong>ALWAYS CURIOUS. ALWAYS CREATING.</strong>
             <a
               className="about-cv"
+              data-editorial-reveal="4"
               href="/Zornitsa-Bakardzhieva-CV.pdf"
               download="Zornitsa-Bakardzhieva-CV.pdf"
               aria-label="Download Zornitsa Bakardzhieva's CV as a PDF"
@@ -192,19 +319,19 @@ function HomePage() {
 
       {/* CONTACT */}
       <section id="contact" className="contact-section">
-        <span className="contact-label">03 / YOUR NEXT CREATIVE INTERN?</span>
-        <span className="contact-star">✳</span>
+        <span className="contact-label" data-editorial-reveal="1">03 / YOUR NEXT CREATIVE INTERN?</span>
+        <span className="contact-star" data-editorial-reveal="2" data-editorial-parallax="0.02">✳</span>
 
-        <h2>
+        <h2 data-editorial-reveal="2">
           LET'S WORK<br />
           <span>TOGETHER<span className="contact-period">.</span></span>
         </h2>
 
-        <a href="mailto:bakzori15@gmail.com" className="contact-link">
+        <a href="mailto:bakzori15@gmail.com" className="contact-link" data-editorial-reveal="3">
           BAKZORI15@GMAIL.COM <span>↗</span>
         </a>
 
-        <p>GOOD IDEAS START WITH A HELLO.</p>
+        <p data-editorial-reveal="3">GOOD IDEAS START WITH A HELLO.</p>
       </section>
 
       {/* FOOTER */}
@@ -262,13 +389,13 @@ function ImageFigure({ src, alt, className = '', loading = 'lazy', width, height
 }
 
 function CaseHeader() {
-  return <header className="case-nav"><a href="/#work" className="case-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="case-mark">ZB<span>®</span></a><a href="#case-outcome" className="case-nav-next">JUMP TO OUTCOME ↘</a></header>
+  return <header className="case-nav"><a href="/" className="case-home">HOME</a><a href="/#work" className="case-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="case-mark">ZB<span>®</span></a><a href="#case-outcome" className="case-nav-next">JUMP TO OUTCOME ↘</a></header>
 }
 
 function KotPotCaseStudy() {
   useEffect(() => {
     const nodes = document.querySelectorAll('.kotpot-page .reveal')
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       nodes.forEach((node) => node.classList.add('is-visible'))
       return undefined
     }
@@ -373,13 +500,13 @@ function NanaFigure({ src, alt, className = '', loading = 'lazy' }) {
 }
 
 function NanaHeader() {
-  return <header className="nana-nav"><a href="/#work" className="nana-back">← <span>BACK TO PORTFOLIO</span></a><a href="#nana-top" className="nana-mark">Nana<span>®</span></a><a href="#nana-product" className="nana-nav-next">EXPLORE THE APP ↘</a></header>
+  return <header className="nana-nav"><a href="/" className="nana-home">HOME</a><a href="/#work" className="nana-back">← <span>BACK TO PORTFOLIO</span></a><a href="#nana-top" className="nana-mark">Nana<span>®</span></a><a href="#nana-product" className="nana-nav-next">EXPLORE THE APP ↘</a></header>
 }
 
 function NanaCaseStudy() {
   useEffect(() => {
     const nodes = document.querySelectorAll('.nana-page .nana-reveal')
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       nodes.forEach((node) => node.classList.add('is-visible'))
       return undefined
     }

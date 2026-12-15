@@ -39,6 +39,10 @@
 }
 
 html {
+  scroll-behavior: auto;
+}
+
+html:has(.portfolio) {
   scroll-behavior: smooth;
 }
 
