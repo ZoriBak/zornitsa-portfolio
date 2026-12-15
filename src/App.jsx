@@ -179,7 +179,7 @@ function HomePage() {
         </div>
 
         <div className="hero-sticker" data-editorial-reveal="4" data-editorial-parallax="0.025" aria-label="Ideas in motion, established 2025">
-          <span className="sticker-star" aria-hidden="true">✳</span>
+          <span className="sticker-star" aria-hidden="true">✳︎</span>
           <span>IDEAS<br />IN MOTION</span>
         </div>
 
@@ -191,7 +191,7 @@ function HomePage() {
         <div className="marquee-track">
           {Array.from({ length: 4 }).map((_, index) => (
             <span key={index}>
-              IDEAS INTO EXPERIENCES <b>✳</b> DESIGN WITH PURPOSE <b>✳</b>
+              IDEAS INTO EXPERIENCES <b>✳︎</b> DESIGN WITH PURPOSE <b>✳︎</b>
             </span>
           ))}
         </div>
@@ -220,7 +220,7 @@ function HomePage() {
             <div className="kotpot-art" aria-label="KotPot logo and Stewie mascot">
               <span className="kp-card-orbit kp-orbit-one" />
               <span className="kp-card-orbit kp-orbit-two" />
-              <span className="kp-card-spark">✳</span>
+              <span className="kp-card-spark">✳︎</span>
               <div className="kp-card-character">
                 <img src="/kotpot/03 - App Screens/kotpot-screen-splash.png" alt="Stewie, KotPot's cheerful mascot" />
               </div>
@@ -291,12 +291,12 @@ function HomePage() {
               <div className="about-id-topline"><span>CREATIVE ID / 001</span><span>BE</span></div>
               <strong>ZORNITSA<br />BAKARDZHIEVA</strong>
               <span className="about-id-role">UI/UX &amp; PRODUCT DESIGN</span>
-              <span className="about-id-spark" aria-hidden="true">✳</span>
+              <span className="about-id-spark" aria-hidden="true">✳︎</span>
               <span className="about-id-barcode" aria-hidden="true" />
             </div>
           </div>
           <div className="about-details" data-editorial-reveal="3">
-            <span className="about-spark" aria-hidden="true">✳</span>
+            <span className="about-spark" aria-hidden="true">✳︎</span>
             <p>
               I'm Zornitsa, a final-year International Digital
               Experience Design student at Thomas More University
@@ -327,7 +327,7 @@ function HomePage() {
       {/* CONTACT */}
       <section id="contact" className="contact-section">
         <span className="contact-label" data-editorial-reveal="1">03 / YOUR NEXT CREATIVE INTERN?</span>
-        <span className="contact-star" data-editorial-reveal="2" data-editorial-parallax="0.02">✳</span>
+        <span className="contact-star" data-editorial-reveal="2" data-editorial-parallax="0.02">✳︎</span>
 
         <h2 data-editorial-reveal="2">
           <span className="contact-line contact-line-first">LET'S WORK</span><br />
@@ -450,7 +450,7 @@ function KotPotCaseStudy() {
       <CaseHeader />
       <section className="case-hero">
         <div className="case-hero-meta"><span>INDEPENDENT STUDENT PROJECT / 2025—26</span><span>PRODUCT · BRAND · UX/UI</span></div>
-        <p className="case-kicker">A LITTLE MORE TOGETHER <span>✳</span> 01 / SELECTED WORK</p>
+        <p className="case-kicker">A LITTLE MORE TOGETHER <span>✳︎</span> 01 / SELECTED WORK</p>
         <h1>KOT<span>POT</span><sup>®</sup></h1>
         <div className="case-hero-bottom">
           <p className="case-deck">Cooking together.<br /><em>Connecting better.</em></p>
@@ -466,8 +466,8 @@ function KotPotCaseStudy() {
 
       <section className="case-idea reveal" id="the-idea">
         <div className="case-section-label"><span>01 / THE IDEA</span><span>MORE THAN A MEAL</span></div>
-        <div className="idea-layout"><h2>GOOD FOOD.<br /><i>GOOD PEOPLE.</i></h2><div className="idea-copy"><span className="idea-star">✳</span><p>Starting university can mean new places and new faces. KotPot gives students a low-pressure way to meet around something familiar: making and sharing food.</p><p>The product is a social cooking platform. It helps people find and join shared cooking sessions, so the connection is the main ingredient.</p><strong>COOK TOGETHER. FEEL AT HOME.</strong></div></div>
-        <div className="idea-ribbon"><span>MEET AROUND THE TABLE <b>✳</b> MAKE SOMETHING TOGETHER <b>✳</b> MAKE CAMPUS FEEL CLOSER <b>✳</b> </span></div>
+        <div className="idea-layout"><h2>GOOD FOOD.<br /><i>GOOD PEOPLE.</i></h2><div className="idea-copy"><span className="idea-star">✳︎</span><p>Starting university can mean new places and new faces. KotPot gives students a low-pressure way to meet around something familiar: making and sharing food.</p><p>The product is a social cooking platform. It helps people find and join shared cooking sessions, so the connection is the main ingredient.</p><strong>COOK TOGETHER. FEEL AT HOME.</strong></div></div>
+        <div className="idea-ribbon"><span>MEET AROUND THE TABLE <b>✳︎</b> MAKE SOMETHING TOGETHER <b>✳︎</b> MAKE CAMPUS FEEL CLOSER <b>✳︎</b> </span></div>
       </section>
 
       <section className="case-brand reveal" id="brand-identity">
@@ -488,7 +488,7 @@ function KotPotCaseStudy() {
           <div className="sketch-one"><ImageFigure src={asset(mascotAssets[0][2], mascotAssets[0][1])} alt="Early KotPot mascot sketches" /><span>01 / FIRST THOUGHTS</span></div>
           <div className="sketch-two"><ImageFigure src={asset(mascotAssets[1][2], mascotAssets[1][1])} alt="Character sketch variations for the KotPot mascot" /><span>02 / FINDING HIS FORM</span></div>
         </div>
-        <div className="stewie-poses"><ImageFigure src={asset(mascotAssets[2][2], mascotAssets[2][1])} alt="Stewie mascot shown in a wide range of expressive poses" /><span>03 / STEWIE IN HIS ELEMENT <b>✳</b> ALWAYS READY TO JOIN IN</span></div>
+        <div className="stewie-poses"><ImageFigure src={asset(mascotAssets[2][2], mascotAssets[2][1])} alt="Stewie mascot shown in a wide range of expressive poses" /><span>03 / STEWIE IN HIS ELEMENT <b>✳︎</b> ALWAYS READY TO JOIN IN</span></div>
       </section>
 
       <section className="case-process reveal" id="process">
@@ -514,7 +514,7 @@ function KotPotCaseStudy() {
 
       <section className="case-outcome reveal" id="case-outcome">
         <div className="case-section-label"><span>06 / THE FINAL OUTCOME</span><span>A LITTLE MORE TOGETHER</span></div>
-        <div className="outcome-content"><span className="outcome-burst">✳</span><p className="outcome-eyebrow">ONE PLATFORM. A LOT MORE CONNECTION.</p><h2>MAKE ROOM<br />AT THE <i>TABLE.</i></h2><p className="outcome-copy">KotPot brings its product idea, visual identity, Stewie mascot, and app experience together around one simple belief: sharing the act of cooking can help students feel more connected. The result is a friendly, recognizable platform designed to make that first invitation easier.</p><a href="/#work" className="outcome-link">BACK TO ALL WORK <span>↗</span></a></div>
+        <div className="outcome-content"><span className="outcome-burst">✳︎</span><p className="outcome-eyebrow">ONE PLATFORM. A LOT MORE CONNECTION.</p><h2>MAKE ROOM<br />AT THE <i>TABLE.</i></h2><p className="outcome-copy">KotPot brings its product idea, visual identity, Stewie mascot, and app experience together around one simple belief: sharing the act of cooking can help students feel more connected. The result is a friendly, recognizable platform designed to make that first invitation easier.</p><a href="/#work" className="outcome-link">BACK TO ALL WORK <span>↗</span></a></div>
         <footer className="case-footer"><a href="/">ZB®</a><span>DESIGNED WITH INTENTION · © 2026</span><a href="/">RETURN TO PORTFOLIO ↑</a></footer>
       </section>
     </main>
@@ -562,8 +562,8 @@ function NanaCaseStudy() {
       <section className="nana-hero">
         <div className="nana-hero-topline"><span>01 / SELECTED WORK</span><span>CHILD HEALTH · DIGITAL PRODUCT</span></div>
         <div className="nana-hero-layout">
-          <div className="nana-hero-copy"><p className="nana-kicker">A VISUAL VOICE FOR WHEN IT HURTS</p><h1>Nana<span>®</span></h1><p className="nana-hero-deck">A little help<br />to say <i>“it hurts.”</i></p><p className="nana-intro">A child-focused app concept that helps children communicate pain through visual interaction and guided reporting.</p><a className="nana-hero-link" href="#nana-overview">STEP INSIDE <span>↓</span></a><span className="nana-hero-spark" aria-hidden="true">✳</span></div>
-          <div className="nana-hero-visual"><span className="nana-hero-side-note">VISUAL GUIDANCE / GENTLE REPORTING</span><NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-cover.png')} alt="Nana cover artwork featuring the app splash screen on a phone" loading="eager" /><span className="nana-cover-index">N° 01 <i>—</i> NANA APP</span><span className="nana-hero-sticker">A VISUAL<br />VOICE <b>✳</b></span></div>
+          <div className="nana-hero-copy"><p className="nana-kicker">A VISUAL VOICE FOR WHEN IT HURTS</p><h1>Nana<span>®</span></h1><p className="nana-hero-deck">A little help<br />to say <i>“it hurts.”</i></p><p className="nana-intro">A child-focused app concept that helps children communicate pain through visual interaction and guided reporting.</p><a className="nana-hero-link" href="#nana-overview">STEP INSIDE <span>↓</span></a><span className="nana-hero-spark" aria-hidden="true">✳︎</span></div>
+          <div className="nana-hero-visual"><span className="nana-hero-side-note">VISUAL GUIDANCE / GENTLE REPORTING</span><NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-cover.png')} alt="Nana cover artwork featuring the app splash screen on a phone" loading="eager" /><span className="nana-cover-index">N° 01 <i>—</i> NANA APP</span><span className="nana-hero-sticker">A VISUAL<br />VOICE <b>✳︎</b></span></div>
         </div>
         <div className="nana-hero-facts"><span><b>ROLE</b>UX/UI · Product design</span><span><b>DISCIPLINES</b>Digital product · Brand identity</span><span><b>PROJECT TYPE</b>Student concept project</span></div>
       </section>
@@ -576,7 +576,7 @@ function NanaCaseStudy() {
 
       <section className="nana-approach nana-reveal" id="nana-approach">
         <div className="nana-section-label"><span>03 / THE APPROACH</span><span>A QUESTION AT A TIME</span></div>
-        <div className="nana-approach-heading"><h2>ONE THING<br />AT A TIME <i>✳</i></h2><p>The experience breaks a complex feeling into simple visual interactions, so the child can focus on one kind of information at a time.</p></div>
+        <div className="nana-approach-heading"><h2>ONE THING<br />AT A TIME <i>✳︎</i></h2><p>The experience breaks a complex feeling into simple visual interactions, so the child can focus on one kind of information at a time.</p></div>
         <div className="nana-approach-list"><article><span>01</span><div><h3>START WITH THE BODY</h3><p>Locate the pain with a simple front-and-back body view.</p></div></article><article><span>02</span><div><h3>MAKE IT DESCRIBABLE</h3><p>Use visual choices to help communicate type, intensity and timing.</p></div></article><article><span>03</span><div><h3>BRING IT TOGETHER</h3><p>Review the selected details in a shareable pain history.</p></div></article></div>
       </section>
 
@@ -600,7 +600,7 @@ function NanaCaseStudy() {
       <section className="nana-product nana-reveal" id="nana-product">
         <div className="nana-section-label"><span>06 / THE APP EXPERIENCE</span><span>FIVE MOMENTS, ONE REPORT</span></div>
         <div className="nana-product-heading"><h2>THE STORY<br /><i>IN FIVE STEPS.</i></h2><p>Each screen helps a child express one part of their experience at a time. The interface moves from a visual prompt toward a report they can review and share.</p></div>
-        <div className="nana-screen-stage"><span className="nana-stage-spark nana-stage-spark-one" aria-hidden="true">✳</span><span className="nana-stage-spark nana-stage-spark-two" aria-hidden="true">✳</span>
+        <div className="nana-screen-stage"><span className="nana-stage-spark nana-stage-spark-one" aria-hidden="true">✳︎</span><span className="nana-stage-spark nana-stage-spark-two" aria-hidden="true">✳︎</span>
           {nanaScreens.map(([number, title, filename, description], index) => <article className={`nana-screen-item nana-screen-item-${index + 1}${filename === 'nana-body-map.png' ? ' nana-screen-item--body-map' : ''} nana-reveal`} key={filename}><div className="nana-screen-copy"><span className="nana-screen-step">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div><div className="nana-phone-frame"><NanaFigure src={nanaAsset('02 - App Screens', filename)} alt={`Nana app screen: ${title}`} /></div><span className="nana-screen-footnote">NANA / INTERACTION 0{index + 1}</span></article>)}
         </div>
         <div className="nana-product-note"><span>THE FLOW</span><p>Locate <b>→</b> describe <b>→</b> rate <b>→</b> review</p></div>

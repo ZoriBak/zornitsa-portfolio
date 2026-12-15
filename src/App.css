@@ -1224,7 +1224,7 @@
   top: -.43em;
   left: -.25em;
   color: var(--color-blush);
-  content: '✳';
+  content: '✳︎';
   font: 900 1.25em/1 'DM Sans', sans-serif;
   transform: rotate(-14deg);
 }
@@ -1571,7 +1571,7 @@
   top: -10px;
   right: -9px;
   color: var(--color-vermilion);
-  content: '✳';
+  content: '✳︎';
   font: 14px 'DM Sans', sans-serif;
   line-height: 1;
   transition: transform .3s ease;
@@ -2011,7 +2011,7 @@
   top: .05em;
   left: -.78em;
   color: var(--color-burgundy);
-  content: '✳';
+  content: '✳︎';
   font: 900 .58em/1 'DM Sans', sans-serif;
   transform: rotate(-12deg);
 }
