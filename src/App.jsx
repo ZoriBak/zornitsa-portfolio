@@ -36,23 +36,29 @@ function HomePage() {
     const parallaxTargets = [...root.querySelectorAll('[data-editorial-parallax]')]
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const magneticTargets = [...root.querySelectorAll('.project-card, .about-cv, .contact-link')]
+    const magneticTargets = [...root.querySelectorAll('.project-card, .about-cv, .contact-link, .nav-links a')]
     const updateMagnet = (event) => {
-      if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-      const target = event.target.closest('.project-card, .about-cv, .contact-link')
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+      const target = event.target.closest('.project-card, .about-cv, .contact-link, .nav-links a')
       if (!target || !root.contains(target)) return
       const bounds = target.getBoundingClientRect()
-      const strength = target.matches('.project-card') ? 3 : 5
+      const strength = target.matches('.project-card') ? 3 : target.matches('.nav-links a') ? 2 : 5
       const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * strength
       const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * strength
       target.style.setProperty('--magnet-x', `${x.toFixed(1)}px`)
       target.style.setProperty('--magnet-y', `${y.toFixed(1)}px`)
+      if (target.matches('.project-card')) {
+        target.style.setProperty('--card-image-x', `${(x * 1.5).toFixed(1)}px`)
+        target.style.setProperty('--card-image-y', `${(y * 1.5).toFixed(1)}px`)
+      }
     }
     const resetMagnet = (event) => {
-      const target = event.target.closest('.project-card, .about-cv, .contact-link')
+      const target = event.target.closest('.project-card, .about-cv, .contact-link, .nav-links a')
       if (target && !target.contains(event.relatedTarget)) {
         target.style.removeProperty('--magnet-x')
         target.style.removeProperty('--magnet-y')
+        target.style.removeProperty('--card-image-x')
+        target.style.removeProperty('--card-image-y')
       }
     }
 
@@ -65,6 +71,8 @@ function HomePage() {
       magneticTargets.forEach((target) => {
         target.style.removeProperty('--magnet-x')
         target.style.removeProperty('--magnet-y')
+        target.style.removeProperty('--card-image-x')
+        target.style.removeProperty('--card-image-y')
       })
     }
 
@@ -160,7 +168,7 @@ function HomePage() {
         <div className="hero-copy">
           <p className="hero-kicker" data-editorial-reveal="2">WELCOME TO MY CREATIVE WORLD <span>↘</span></p>
           <h1 data-editorial-reveal="3" aria-label="Not here to play it safe">
-            <span className="hero-title-line hero-title-line-one">NOT HERE</span>
+            <span className="hero-title-line hero-title-line-one"><span>NOT</span> <span>HERE</span></span>
             <span className="hero-title-line hero-title-line-two"><b>TO</b> <em>PLAY</em></span>
             <span className="hero-title-line hero-title-line-three"><b>IT</b> <i>SAFE<span className="hero-safe-dot">.</span></i></span>
           </h1>
@@ -173,10 +181,9 @@ function HomePage() {
         <div className="hero-sticker" data-editorial-reveal="4" data-editorial-parallax="0.025" aria-label="Ideas in motion, established 2025">
           <span className="sticker-star" aria-hidden="true">✳</span>
           <span>IDEAS<br />IN MOTION</span>
-          <small>EST. 2025</small>
         </div>
 
-        <p className="hero-side-note">THINK DIFFERENT. MAKE SOMETHING.</p>
+        <p className="hero-side-note" data-editorial-parallax="0.012">THINK DIFFERENT. MAKE SOMETHING.</p>
       </section>
 
       {/* MOVING MESSAGE */}
@@ -323,8 +330,8 @@ function HomePage() {
         <span className="contact-star" data-editorial-reveal="2" data-editorial-parallax="0.02">✳</span>
 
         <h2 data-editorial-reveal="2">
-          LET'S WORK<br />
-          <span>TOGETHER<span className="contact-period">.</span></span>
+          <span className="contact-line contact-line-first">LET'S WORK</span><br />
+          <span className="contact-line contact-line-second">TOGETHER<span className="contact-period">.</span></span>
         </h2>
 
         <a href="mailto:bakzori15@gmail.com" className="contact-link" data-editorial-reveal="3">
@@ -389,24 +396,53 @@ function ImageFigure({ src, alt, className = '', loading = 'lazy', width, height
 }
 
 function CaseHeader() {
-  return <header className="case-nav"><a href="/" className="case-home">HOME</a><a href="/#work" className="case-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="case-mark">ZB<span>®</span></a><a href="#case-outcome" className="case-nav-next">JUMP TO OUTCOME ↘</a></header>
+  return <header className="case-nav"><a href="/#work" className="case-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="case-mark">ZB<span>®</span></a><a href="#case-outcome" className="case-nav-next">JUMP TO OUTCOME ↘</a></header>
 }
 
 function KotPotCaseStudy() {
   useEffect(() => {
     const nodes = document.querySelectorAll('.kotpot-page .reveal')
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let observer
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
       nodes.forEach((node) => node.classList.add('is-visible'))
-      return undefined
+    } else {
+      observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      }), { threshold: 0.12 })
+      nodes.forEach((node) => observer.observe(node))
     }
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    }), { threshold: 0.12 })
-    nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+
+    const parallaxTargets = [...document.querySelectorAll('.kotpot-page .case-hero-art .case-figure img, .kotpot-page .hero-art-shape-one, .kotpot-page .hero-art-shape-two, .kotpot-page .hero-art-sticker')]
+    let frame = 0
+    const updateParallax = () => {
+      frame = 0
+      parallaxTargets.forEach((node, index) => {
+        const bounds = node.getBoundingClientRect()
+        const drift = Math.max(-7, Math.min(7, (window.innerHeight * .5 - (bounds.top + bounds.height * .5)) * (index === 0 ? .008 : -.004)))
+        node.style.setProperty('--kp-scroll-y', `${drift.toFixed(1)}px`)
+      })
+    }
+    const scheduleParallax = () => {
+      if (!reduceMotion && !frame) frame = window.requestAnimationFrame(updateParallax)
+    }
+    if (!reduceMotion) {
+      scheduleParallax()
+      window.addEventListener('scroll', scheduleParallax, { passive: true })
+      window.addEventListener('resize', scheduleParallax)
+    }
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('scroll', scheduleParallax)
+      window.removeEventListener('resize', scheduleParallax)
+      if (frame) window.cancelAnimationFrame(frame)
+      parallaxTargets.forEach((node) => node.style.removeProperty('--kp-scroll-y'))
+    }
   }, [])
 
   return (
@@ -500,7 +536,7 @@ function NanaFigure({ src, alt, className = '', loading = 'lazy' }) {
 }
 
 function NanaHeader() {
-  return <header className="nana-nav"><a href="/" className="nana-home">HOME</a><a href="/#work" className="nana-back">← <span>BACK TO PORTFOLIO</span></a><a href="#nana-top" className="nana-mark">Nana<span>®</span></a><a href="#nana-product" className="nana-nav-next">EXPLORE THE APP ↘</a></header>
+  return <header className="nana-nav"><a href="/#work" className="nana-back">← <span>BACK TO PORTFOLIO</span></a><a href="/" className="nana-mark">ZB<span>®</span></a><a href="#nana-product" className="nana-nav-next">EXPLORE THE APP ↘</a></header>
 }
 
 function NanaCaseStudy() {
@@ -565,7 +601,7 @@ function NanaCaseStudy() {
         <div className="nana-section-label"><span>06 / THE APP EXPERIENCE</span><span>FIVE MOMENTS, ONE REPORT</span></div>
         <div className="nana-product-heading"><h2>THE STORY<br /><i>IN FIVE STEPS.</i></h2><p>Each screen helps a child express one part of their experience at a time. The interface moves from a visual prompt toward a report they can review and share.</p></div>
         <div className="nana-screen-stage"><span className="nana-stage-spark nana-stage-spark-one" aria-hidden="true">✳</span><span className="nana-stage-spark nana-stage-spark-two" aria-hidden="true">✳</span>
-          {nanaScreens.map(([number, title, filename, description], index) => <article className={`nana-screen-item nana-screen-item-${index + 1} nana-reveal`} key={filename}><div className="nana-screen-copy"><span className="nana-screen-step">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div><div className="nana-phone-frame"><NanaFigure src={nanaAsset('02 - App Screens', filename)} alt={`Nana app screen: ${title}`} /></div><span className="nana-screen-footnote">NANA / INTERACTION 0{index + 1}</span></article>)}
+          {nanaScreens.map(([number, title, filename, description], index) => <article className={`nana-screen-item nana-screen-item-${index + 1}${filename === 'nana-body-map.png' ? ' nana-screen-item--body-map' : ''} nana-reveal`} key={filename}><div className="nana-screen-copy"><span className="nana-screen-step">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div><div className="nana-phone-frame"><NanaFigure src={nanaAsset('02 - App Screens', filename)} alt={`Nana app screen: ${title}`} /></div><span className="nana-screen-footnote">NANA / INTERACTION 0{index + 1}</span></article>)}
         </div>
         <div className="nana-product-note"><span>THE FLOW</span><p>Locate <b>→</b> describe <b>→</b> rate <b>→</b> review</p></div>
       </section>
