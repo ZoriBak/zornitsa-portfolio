@@ -1,6 +1,7 @@
 
 import './App.css'
 import './KotPot.css'
+import './Nana.css'
 import { useEffect } from 'react'
 
 function HomePage() {
@@ -111,18 +112,15 @@ function HomePage() {
             </div>
           </a>
 
-          <article className="project-card nana">
+          <a href="/work/nana" className="project-card nana" aria-label="Open the Nana case study">
             <div className="project-top">
               <span>02 / DIGITAL EXPERIENCE</span>
-              <span>↗</span>
+              <span className="nana-card-arrow" aria-hidden="true">↗</span>
             </div>
 
             <div className="nana-art">
-              <span className="nana-word">FEEL<br />BETTER.</span>
-              <div className="nana-orbit orbit-one" />
-              <div className="nana-orbit orbit-two" />
-              <span className="nana-spark">✳</span>
-              <span className="nana-caption">MAKING THE INVISIBLE VISIBLE.</span>
+              <img src="/nana/01 - Brand & Identity/nana-website.png" alt="Nana child-health app concept with a child and app screen" loading="lazy" />
+              <span className="nana-art-label">A VISUAL VOICE FOR WHEN IT HURTS</span>
             </div>
 
             <div className="project-info">
@@ -138,7 +136,7 @@ function HomePage() {
               <span>INTERACTION</span>
               <span>PROTOTYPING</span>
             </div>
-          </article>
+          </a>
 
         </div>
       </section>
@@ -151,12 +149,19 @@ function HomePage() {
         </div>
 
         <div className="about-layout">
-          <h2 className="about-headline">
-            <span>CURIOUS</span>
-            <span>BY NATURE.</span>
-            <em>CREATIVE</em>
-            <span>BY DESIGN.</span>
-          </h2>
+          <div className="about-identity">
+            <h2 className="about-headline" aria-label="About me">
+              <span>ABOUT</span>
+              <em>ME.</em>
+            </h2>
+            <div className="about-id-card">
+              <div className="about-id-topline"><span>CREATIVE ID / 001</span><span>BE</span></div>
+              <strong>ZORNITSA<br />BAKARDZHIEVA</strong>
+              <span className="about-id-role">UI/UX &amp; PRODUCT DESIGN</span>
+              <span className="about-id-spark" aria-hidden="true">✳</span>
+              <span className="about-id-barcode" aria-hidden="true" />
+            </div>
+          </div>
           <div className="about-details">
             <span className="about-spark" aria-hidden="true">✳</span>
             <p>
@@ -171,6 +176,16 @@ function HomePage() {
               digital experiences feel meaningful.
             </p>
             <strong>ALWAYS CURIOUS. ALWAYS CREATING.</strong>
+            <a
+              className="about-cv"
+              href="/Zornitsa-Bakardzhieva-CV.pdf"
+              download="Zornitsa-Bakardzhieva-CV.pdf"
+              aria-label="Download Zornitsa Bakardzhieva's CV as a PDF"
+            >
+              <span className="about-cv-barcode" aria-hidden="true" />
+              <span className="about-cv-label">DOWNLOAD CV</span>
+              <span className="about-cv-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>
@@ -182,7 +197,7 @@ function HomePage() {
 
         <h2>
           LET'S WORK<br />
-          <span>TOGETHER.</span>
+          <span>TOGETHER<span className="contact-period">.</span></span>
         </h2>
 
         <a href="mailto:bakzori15@gmail.com" className="contact-link">
@@ -343,8 +358,105 @@ function KotPotCaseStudy() {
   )
 }
 
+const nanaAsset = (folder, filename) => `/nana/${folder}/${filename}`
+
+const nanaScreens = [
+  ['01', 'WHERE IT HURTS', 'nana-pain-timing.png', 'A front-and-back body view lets a child point to a place and show where it hurts.'],
+  ['02', 'WHAT IT FEELS LIKE', 'nana-body-map.png', 'Clear visual choices give children a way to describe the kind of pain they feel.'],
+  ['03', 'HOW MUCH IT HURTS', 'nana-pain-types.png', 'A visual scale with expressive faces helps children communicate intensity.'],
+  ['04', 'WHEN IT HAPPENS', 'nana-pain-intensity.png', 'Options such as after food, after play and after sleep help describe when it began.'],
+  ['05', 'A HISTORY TO SHARE', 'nana-pain-reports.png', 'A history screen brings report details together for review and sharing.'],
+]
+
+function NanaFigure({ src, alt, className = '', loading = 'lazy' }) {
+  return <figure className={`nana-figure ${className}`}><img src={src} alt={alt} loading={loading} /></figure>
+}
+
+function NanaHeader() {
+  return <header className="nana-nav"><a href="/#work" className="nana-back">← <span>BACK TO PORTFOLIO</span></a><a href="#nana-top" className="nana-mark">Nana<span>®</span></a><a href="#nana-product" className="nana-nav-next">EXPLORE THE APP ↘</a></header>
+}
+
+function NanaCaseStudy() {
+  useEffect(() => {
+    const nodes = document.querySelectorAll('.nana-page .nana-reveal')
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach((node) => node.classList.add('is-visible'))
+      return undefined
+    }
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      }
+    }), { threshold: 0.12 })
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <main className="nana-page" id="nana-top">
+      <NanaHeader />
+      <section className="nana-hero">
+        <div className="nana-hero-topline"><span>01 / SELECTED WORK</span><span>CHILD HEALTH · DIGITAL PRODUCT</span></div>
+        <div className="nana-hero-layout">
+          <div className="nana-hero-copy"><p className="nana-kicker">A VISUAL VOICE FOR WHEN IT HURTS</p><h1>Nana<span>®</span></h1><p className="nana-hero-deck">A little help<br />to say <i>“it hurts.”</i></p><p className="nana-intro">A child-focused app concept that helps children communicate pain through visual interaction and guided reporting.</p><a className="nana-hero-link" href="#nana-overview">STEP INSIDE <span>↓</span></a><span className="nana-hero-spark" aria-hidden="true">✳</span></div>
+          <div className="nana-hero-visual"><span className="nana-hero-side-note">VISUAL GUIDANCE / GENTLE REPORTING</span><NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-cover.png')} alt="Nana cover artwork featuring the app splash screen on a phone" loading="eager" /><span className="nana-cover-index">N° 01 <i>—</i> NANA APP</span><span className="nana-hero-sticker">A VISUAL<br />VOICE <b>✳</b></span></div>
+        </div>
+        <div className="nana-hero-facts"><span><b>ROLE</b>UX/UI · Product design</span><span><b>DISCIPLINES</b>Digital product · Brand identity</span><span><b>PROJECT TYPE</b>Student concept project</span></div>
+      </section>
+
+      <section className="nana-overview nana-reveal" id="nana-overview">
+        <div className="nana-section-label"><span>02 / PROJECT OVERVIEW</span><span>WHEN PAIN IS HARD TO EXPLAIN</span></div>
+        <div className="nana-overview-layout"><h2>BIG FEELINGS.<br /><i>SMALL STEPS.</i></h2><div className="nana-overview-copy"><span className="nana-overview-marker">THE OPPORTUNITY <b>↘</b></span><p>For a child, describing pain can be difficult. Nana explores a more visual way to communicate what hurts, using a short series of guided prompts.</p><p>Children can indicate where the pain is, what it feels like, how intense it is and when it happens, then review the details in a report.</p><strong>LISTEN FIRST. MAKE IT EASIER TO SHOW.</strong></div></div>
+        <div className="nana-principles"><span>01 <b>POINT</b></span><span>02 <b>DESCRIBE</b></span><span>03 <b>REVIEW</b></span><span className="nana-principle-note">A guided path from feeling to telling.</span></div>
+      </section>
+
+      <section className="nana-approach nana-reveal" id="nana-approach">
+        <div className="nana-section-label"><span>03 / THE APPROACH</span><span>A QUESTION AT A TIME</span></div>
+        <div className="nana-approach-heading"><h2>ONE THING<br />AT A TIME <i>✳</i></h2><p>The experience breaks a complex feeling into simple visual interactions, so the child can focus on one kind of information at a time.</p></div>
+        <div className="nana-approach-list"><article><span>01</span><div><h3>START WITH THE BODY</h3><p>Locate the pain with a simple front-and-back body view.</p></div></article><article><span>02</span><div><h3>MAKE IT DESCRIBABLE</h3><p>Use visual choices to help communicate type, intensity and timing.</p></div></article><article><span>03</span><div><h3>BRING IT TOGETHER</h3><p>Review the selected details in a shareable pain history.</p></div></article></div>
+      </section>
+
+      <section className="nana-identity nana-reveal" id="nana-identity">
+        <div className="nana-section-label"><span>04 / BRAND IDENTITY</span><span>PLAYFUL, CALM, CLEAR</span></div>
+        <div className="nana-identity-heading"><p className="nana-section-kicker">THE VISUAL LANGUAGE</p><h2>GENTLE BY<br /><i>DESIGN.</i></h2><p className="nana-identity-intro">Nana pairs rounded typography, friendly illustration and a bright, approachable palette. The visual system gives the product warmth while keeping each step easy to scan.</p></div>
+        <div className="nana-identity-composition">
+          <figure className="nana-moodboard"><NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-moodboard.png')} alt="Nana moodboard showing its audience, colors and visual direction" /><figcaption><b>01</b> / THE VISUAL STARTING POINT</figcaption></figure>
+          <div className="nana-identity-stack"><figure className="nana-system"><NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-design-system.png')} alt="Nana design system for typography, color, components and spacing" /><figcaption><b>02</b> / A SYSTEM FOR CONSISTENCY</figcaption></figure><div className="nana-identity-note"><span>TYPE PAIRING</span><p>Nunito and Fredoka bring a rounded, friendly voice to the interface.</p></div></div>
+        </div>
+        <figure className="nana-logo-board"><NanaFigure src={nanaAsset('03 - Design Process', 'nana-logo-process.png')} alt="Nana logo exploration board featuring the final colorful wordmark" /><figcaption><b>03</b> / LOGO EXPLORATION → FINAL WORDMARK</figcaption></figure>
+      </section>
+
+      <section className="nana-website nana-reveal" id="nana-website">
+        <div className="nana-section-label"><span>05 / DIGITAL EXPRESSION</span><span>THE BRAND IN CONTEXT</span></div>
+        <div className="nana-website-heading"><h2>A VISUAL VOICE<br /><i>FOR WHEN IT HURTS.</i></h2><p>The website concept introduces Nana through the same warm, visual language, pairing its message with a preview of the app.</p></div>
+        <NanaFigure src={nanaAsset('01 - Brand & Identity', 'nana-website.png')} alt="Nana website concept introducing the child health app" className="nana-website-visual" />
+        <div className="nana-website-caption"><span>WEBSITE CONCEPT / DIGITAL PRODUCT</span><span>NANA <b>↗</b></span></div>
+      </section>
+
+      <section className="nana-product nana-reveal" id="nana-product">
+        <div className="nana-section-label"><span>06 / THE APP EXPERIENCE</span><span>FIVE MOMENTS, ONE REPORT</span></div>
+        <div className="nana-product-heading"><h2>THE STORY<br /><i>IN FIVE STEPS.</i></h2><p>Each screen helps a child express one part of their experience at a time. The interface moves from a visual prompt toward a report they can review and share.</p></div>
+        <div className="nana-screen-stage"><span className="nana-stage-spark nana-stage-spark-one" aria-hidden="true">✳</span><span className="nana-stage-spark nana-stage-spark-two" aria-hidden="true">✳</span>
+          {nanaScreens.map(([number, title, filename, description], index) => <article className={`nana-screen-item nana-screen-item-${index + 1} nana-reveal`} key={filename}><div className="nana-screen-copy"><span className="nana-screen-step">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div><div className="nana-phone-frame"><NanaFigure src={nanaAsset('02 - App Screens', filename)} alt={`Nana app screen: ${title}`} /></div><span className="nana-screen-footnote">NANA / INTERACTION 0{index + 1}</span></article>)}
+        </div>
+        <div className="nana-product-note"><span>THE FLOW</span><p>Locate <b>→</b> describe <b>→</b> rate <b>→</b> review</p></div>
+      </section>
+
+      <section className="nana-outcome nana-reveal" id="nana-outcome">
+        <div className="nana-section-label"><span>07 / THE OUTCOME</span><span>A CLEARER WAY TO BE HEARD</span></div>
+        <div className="nana-outcome-content"><p className="nana-outcome-eyebrow">A VISUAL VOICE FOR WHEN IT HURTS.</p><h2>HELP THEM<br /><i>SHOW</i><br />WHAT WORDS CAN’T.</h2><div className="nana-outcome-summary"><p>Nana brings its brand, guided interactions and reporting view together around one purpose: helping children communicate pain in a way that feels easier to start and easier to share.</p><a href="/#work" className="nana-outcome-link">BACK TO ALL WORK <span>↗</span></a></div></div>
+        <footer className="nana-footer"><a href="#nana-top">Nana®</a><span>CHILD HEALTH · DIGITAL PRODUCT</span><a href="/#work">RETURN TO PORTFOLIO ↑</a></footer>
+      </section>
+    </main>
+  )
+}
+
 function App() {
-  return window.location.pathname.replace(/\/$/, '') === '/work/kotpot' ? <KotPotCaseStudy /> : <HomePage />
+  const path = window.location.pathname.replace(/\/$/, '')
+  if (path === '/work/kotpot') return <KotPotCaseStudy />
+  if (path === '/work/nana') return <NanaCaseStudy />
+  return <HomePage />
 }
 
 export default App

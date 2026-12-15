@@ -1,0 +1,635 @@
+.nana-page {
+  --nana-teal: #4FB4A6;
+  --nana-peach: #FFC8A8;
+  --nana-yellow: #FFE98A;
+  --nana-blue: #A8D7FF;
+  --nana-coral: #FF6F61;
+  --nana-mint: #DFF4E5;
+  --nana-deep-teal: #214C46;
+  --nana-paper: #FFFFFF;
+  --nana-ink: #000000;
+  --nana-muted: #52605D;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--nana-paper);
+  color: var(--nana-ink);
+  font-family: Nunito, 'Trebuchet MS', sans-serif;
+  font-size: 15px;
+}
+.nana-page * { box-sizing: border-box; }
+.nana-page a { color: inherit; text-decoration: none; }
+.nana-page h1, .nana-page h2, .nana-page h3, .nana-page p, .nana-page figure { margin-top: 0; }
+.nana-page img { display: block; max-width: 100%; }
+.nana-page h1, .nana-page h2, .nana-page h3 { font-family: Fredoka, 'Trebuchet MS', sans-serif; }
+
+/* Nana navigation */
+.nana-nav { position: relative; z-index: 3; height: 64px; padding: 0 6%; display: flex; justify-content: space-between; align-items: center; background: var(--nana-ink); color: var(--nana-paper); font-size: 9px; font-weight: 900; letter-spacing: 1.2px; }
+.nana-back, .nana-nav-next { transition: color .2s ease; }
+.nana-back:hover, .nana-nav-next:hover { color: var(--nana-yellow); }
+.nana-back span { margin-left: 7px; }
+.nana-mark, .nana-footer > a:first-child { color: var(--nana-yellow) !important; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.8px; }
+.nana-mark span { margin-left: 2px; color: var(--nana-coral); font: 10px Nunito, sans-serif; vertical-align: top; }
+
+/* Hero */
+.nana-hero { position: relative; padding: 0 7%; background: var(--nana-yellow); }
+.nana-hero-topline, .nana-section-label { display: flex; justify-content: space-between; gap: 18px; align-items: center; font-size: 8px; font-weight: 900; letter-spacing: 1.2px; }
+.nana-hero-topline { min-height: 42px; border-bottom: 1px solid rgba(0,0,0,.24); color: var(--nana-muted); }
+.nana-hero-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6%; align-items: center; max-width: 1440px; margin: 0 auto; padding: 38px 0 34px; }
+.nana-hero-copy { position: relative; z-index: 1; padding-left: 2%; }
+.nana-kicker, .nana-section-kicker { margin-bottom: 15px; color: var(--nana-teal); font-size: 9px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; }
+.nana-kicker::before { content: ''; display: inline-block; width: 20px; height: 2px; margin: 0 9px 3px 0; background: currentColor; }
+.nana-hero h1 { margin: 0 0 10px -5px; color: var(--nana-ink); font-size: clamp(100px, 12vw, 172px); font-weight: 700; line-height: .88; letter-spacing: -.065em; }
+.nana-hero h1 span { position: relative; top: -3.2em; margin-left: 7px; color: var(--nana-coral); font: 800 14px Nunito, sans-serif; letter-spacing: 0; }
+.nana-hero-deck { margin: 0 0 13px; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: clamp(24px, 2.8vw, 37px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; }
+.nana-hero-deck i { color: var(--nana-teal); font-family: Georgia, serif; font-weight: 400; }
+.nana-intro { max-width: 380px; margin: 0 0 17px; color: #333D3B; font-size: 12px; line-height: 1.75; }
+.nana-hero-link { display: inline-flex; gap: 19px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--nana-ink); color: var(--nana-ink) !important; font-size: 8px; font-weight: 900; letter-spacing: 1px; transition: gap .22s ease; }
+.nana-hero-link:hover { gap: 28px; }
+.nana-hero-link span { color: var(--nana-coral); font-size: 15px; }
+.nana-hero-spark { position: absolute; top: 0; right: -2%; color: var(--nana-coral); font-size: clamp(38px, 5vw, 70px); transform: rotate(12deg); }
+.nana-hero-visual { position: relative; width: min(100%, 610px); justify-self: end; padding: 9px; background: var(--nana-peach); transform: rotate(.7deg); }
+.nana-hero-visual .nana-figure { margin: 0; background: var(--nana-blue); }
+.nana-hero-visual img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.nana-hero-visual:hover img { transform: scale(1.012); }
+.nana-hero-side-note { position: absolute; z-index: 1; top: 50%; left: -31px; color: var(--nana-ink); font-size: 6px; font-weight: 900; letter-spacing: 1px; writing-mode: vertical-rl; transform: rotate(180deg) translateY(50%); }
+.nana-cover-index { position: absolute; right: 9px; bottom: -23px; color: var(--nana-ink); font-size: 7px; font-weight: 900; letter-spacing: 1px; }
+.nana-cover-index i { margin: 0 5px; color: var(--nana-coral); font-style: normal; }
+.nana-hero-sticker { position: absolute; z-index: 2; right: -22px; top: -24px; display: grid; place-content: center; width: 88px; aspect-ratio: 1; border: 2px solid var(--nana-ink); border-radius: 50%; background: var(--nana-coral); color: var(--nana-paper); text-align: center; font-size: 8px; font-weight: 900; line-height: 1.1; letter-spacing: .5px; transform: rotate(8deg); }
+.nana-hero-sticker b { color: var(--nana-yellow); font-size: 18px; }
+.nana-hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1440px; margin: 0 auto; padding: 16px 0 19px; border-top: 1px solid rgba(0,0,0,.24); }
+.nana-hero-facts span { display: flex; flex-direction: column; gap: 5px; color: #303B39; font-size: 10px; }
+.nana-hero-facts b { color: var(--nana-teal); font-size: 7px; letter-spacing: 1.2px; }
+
+/* Story and problem */
+.nana-section-label { padding-bottom: 13px; border-bottom: 1px solid rgba(0,0,0,.28); color: var(--nana-muted); }
+.nana-section-label span:first-child { color: var(--nana-teal); }
+.nana-overview { position: relative; overflow: hidden; padding: 72px 7% 66px; background: var(--nana-peach); }
+.nana-overview::after { position: absolute; right: -70px; bottom: -145px; width: 320px; aspect-ratio: 1; border: 2px solid rgba(0,0,0,.12); border-radius: 50%; content: ''; }
+.nana-overview-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .8fr; gap: 8%; align-items: end; max-width: 1440px; margin: 0 auto; padding: 43px 0 34px; }
+.nana-overview-layout h2, .nana-approach-heading h2, .nana-identity-heading h2, .nana-website-heading h2, .nana-product-heading h2 { margin: 0; font-size: clamp(54px, 7.4vw, 102px); font-weight: 700; line-height: .9; letter-spacing: -.055em; }
+.nana-overview-layout h2 i, .nana-approach-heading h2 i, .nana-identity-heading h2 i, .nana-website-heading h2 i, .nana-product-heading h2 i { color: var(--nana-teal); font-style: normal; }
+.nana-overview-copy { max-width: 420px; padding: 0 0 4px 20px; border-left: 2px solid var(--nana-coral); }
+.nana-overview-marker { display: flex; justify-content: space-between; margin-bottom: 14px; color: #297E75; font-size: 8px; font-weight: 900; letter-spacing: 1px; }
+.nana-overview-marker b { color: var(--nana-coral); font-size: 15px; }
+.nana-overview-copy p { margin-bottom: 14px; color: #333D3B; font-size: 11px; line-height: 1.8; }
+.nana-overview-copy strong { display: block; margin-top: 18px; color: #297E75; font-size: 8px; letter-spacing: 1px; }
+.nana-principles { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, max-content) 1fr; gap: clamp(18px, 4vw, 58px); align-items: center; max-width: 1440px; margin: 0 auto; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.2); border-bottom: 1px solid rgba(0,0,0,.2); }
+.nana-principles > span { color: #297E75; font-size: 8px; font-weight: 900; letter-spacing: 1px; }
+.nana-principles b { margin-left: 7px; color: var(--nana-ink); }
+.nana-principles .nana-principle-note { grid-column: 1 / -1; justify-self: start; margin-top: 8px; color: #4F5C59; font-weight: 500; letter-spacing: .1px; }
+
+/* Product approach */
+.nana-approach { padding: 67px 7% 70px; background: var(--nana-teal); color: var(--nana-ink); }
+.nana-approach .nana-section-label { border-color: rgba(0,0,0,.28); color: rgba(0,0,0,.7); }
+.nana-approach .nana-section-label span:first-child { color: var(--nana-paper); }
+.nana-approach-heading { display: grid; grid-template-columns: 1.05fr .65fr; gap: 8%; align-items: end; padding: 40px 0 30px; }
+.nana-approach-heading h2 { font-size: clamp(52px, 6.8vw, 92px); }
+.nana-approach-heading h2 i { color: var(--nana-yellow); }
+.nana-approach-heading > p { max-width: 360px; margin: 0 0 5px; font-size: 11px; line-height: 1.8; }
+.nana-approach-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; border-top: 1px solid rgba(0,0,0,.3); }
+.nana-approach-list article { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding-top: 14px; }
+.nana-approach-list article > span { color: var(--nana-yellow); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 20px; }
+.nana-approach-list h3 { margin: 3px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.nana-approach-list p { max-width: 260px; margin: 0; color: rgba(0,0,0,.75); font-size: 10px; line-height: 1.7; }
+
+/* Nana identity */
+.nana-identity { position: relative; overflow: hidden; padding: 78px 7% 74px; background: var(--nana-paper); }
+.nana-identity::before { position: absolute; top: 120px; right: -100px; width: 260px; aspect-ratio: 1; border-radius: 50%; background: var(--nana-yellow); content: ''; }
+.nana-identity-heading { position: relative; display: grid; grid-template-columns: .5fr 1.1fr .8fr; align-items: end; gap: 4%; max-width: 1440px; margin: 0 auto; padding: 42px 0 34px; }
+.nana-identity-heading .nana-section-kicker { grid-column: 1 / -1; margin: 0 0 -7px; }
+.nana-identity-heading h2 { grid-column: 1 / 3; color: var(--nana-ink); font-size: clamp(56px, 7.5vw, 106px); }
+.nana-identity-heading h2 i { color: var(--nana-coral); }
+.nana-identity-intro { max-width: 320px; margin: 0 0 3px; color: #39413F; font-size: 11px; line-height: 1.8; }
+.nana-identity-composition { position: relative; display: grid; grid-template-columns: .85fr 1.15fr; gap: 5%; align-items: start; max-width: 1440px; margin: 0 auto; padding-bottom: clamp(32px, 3vw, 48px); }
+.nana-identity-composition figure, .nana-logo-board { min-width: 0; margin: 0; }
+.nana-moodboard { transform: rotate(-1deg); }
+.nana-identity-stack { padding-top: 45px; }
+.nana-system { transform: rotate(.5deg); }
+.nana-identity-note { display: grid; grid-template-columns: .6fr 1.4fr; gap: 18px; align-items: start; margin-top: 18px; padding: 13px 0; border-top: 1px solid rgba(0,0,0,.2); }
+.nana-identity-note span { color: #297E75; font-size: 7px; font-weight: 900; letter-spacing: 1px; }
+.nana-identity-note p { max-width: 400px; margin: 0; font-family: Georgia, serif; font-size: clamp(17px, 2vw, 24px); line-height: 1.2; }
+.nana-page figcaption { display: flex; gap: 7px; align-items: baseline; margin-top: 8px; color: var(--nana-muted); font-size: 7px; font-weight: 900; letter-spacing: .9px; text-transform: uppercase; }
+.nana-page figcaption b { color: var(--nana-coral); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 15px; }
+.nana-figure { overflow: hidden; margin: 0; background: var(--nana-paper); }
+.nana-figure img { width: 100%; height: auto; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.nana-figure:hover img { transform: scale(1.015); }
+.nana-logo-board { width: 67%; margin: 42px 0 0 auto; padding: 9px; background: var(--nana-yellow); transform: rotate(-.35deg); }
+.nana-logo-board .nana-figure { background: #5D5D5D; }
+
+/* Product story on the web */
+.nana-website { padding: 72px 7% 68px; background: var(--nana-coral); }
+.nana-website .nana-section-label { border-color: rgba(0,0,0,.25); }
+.nana-website-heading { display: flex; justify-content: space-between; align-items: end; gap: 8%; max-width: 1440px; margin: 0 auto; padding: 39px 0 28px; }
+.nana-website-heading h2 { font-size: clamp(50px, 6.7vw, 92px); }
+.nana-website-heading h2 i { color: var(--nana-yellow); }
+.nana-website-heading > p { max-width: 310px; margin: 0 0 4px; color: #3F3430; font-size: 11px; line-height: 1.8; }
+.nana-website-visual { position: relative; width: min(100%, 990px); margin: 0 auto clamp(30px, 3vw, 42px); padding: 10px; background: var(--nana-paper); box-shadow: 12px 12px 0 rgba(0,0,0,.14); transform: rotate(-.35deg); }
+.nana-website-visual img { width: 100%; height: auto; }
+.nana-website-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: 990px; margin: 0 auto; padding-top: 0; color: #3F3430; font-size: 7px; font-weight: 900; letter-spacing: 1px; }
+.nana-website-caption span { white-space: nowrap; }
+.nana-website-caption b { margin-left: 7px; color: var(--nana-paper); }
+
+/* App experience */
+.nana-product { position: relative; overflow: hidden; padding: 72px 7% 76px; background: var(--nana-blue); }
+.nana-product::before, .nana-product::after { position: absolute; border: 2px solid rgba(79,180,166,.55); border-radius: 50%; content: ''; pointer-events: none; }
+.nana-product::before { top: 18%; left: -125px; width: 270px; aspect-ratio: 1; }
+.nana-product::after { right: -110px; bottom: 12%; width: 240px; aspect-ratio: 1; }
+.nana-product .nana-section-label { position: relative; z-index: 1; border-color: rgba(0,0,0,.25); }
+.nana-product-heading { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .62fr; gap: 9%; align-items: end; max-width: 1440px; margin: 0 auto; padding: 40px 0 35px; }
+.nana-product-heading h2 { font-size: clamp(53px, 7.6vw, 106px); }
+.nana-product-heading h2 i { color: var(--nana-coral); font-style: normal; }
+.nana-product-heading > p { max-width: 350px; margin: 0 0 4px; padding-left: 16px; border-left: 2px solid var(--nana-teal); color: #253B4A; font-size: 11px; line-height: 1.8; }
+.nana-screen-stage { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.8vw, 24px); align-items: start; max-width: 1320px; margin: 0 auto; padding: 23px 0 0; }
+.nana-stage-spark { position: absolute; z-index: 1; color: var(--nana-coral); font-size: 38px; }
+.nana-stage-spark-one { top: -13px; right: 10%; transform: rotate(14deg); }
+.nana-stage-spark-two { bottom: 60px; left: 3%; color: var(--nana-teal); font-size: 28px; transform: rotate(-12deg); }
+.nana-screen-item { position: relative; z-index: 1; min-width: 0; padding: 0 4px; }
+.nana-screen-item-1 { margin-top: 16px; }
+.nana-screen-item-2 { margin-top: 54px; }
+.nana-screen-item-3 { margin-top: 5px; }
+.nana-screen-item-4 { margin-top: 66px; }
+.nana-screen-item-5 { margin-top: 23px; }
+.nana-screen-copy { display: grid; grid-template-columns: 26px 1fr; gap: 7px; min-height: 76px; margin-bottom: 10px; }
+.nana-screen-step { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--nana-coral); color: var(--nana-paper); font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 12px; font-weight: 700; }
+.nana-screen-item-2 .nana-screen-step { background: var(--nana-teal); }
+.nana-screen-item-3 .nana-screen-step { background: var(--nana-yellow); color: var(--nana-ink); }
+.nana-screen-item-4 .nana-screen-step { background: var(--nana-peach); color: var(--nana-ink); }
+.nana-screen-copy h3 { margin: 1px 0 5px; color: #10232D; font-size: 9px; font-weight: 800; letter-spacing: .04em; line-height: 1.2; }
+.nana-screen-copy p { max-width: 205px; margin: 0; color: #294354; font-size: 8px; line-height: 1.5; }
+.nana-phone-frame { width: min(100%, 158px); margin: 0 auto; padding: 5px; border: 2px solid var(--nana-ink); border-radius: 23px; background: var(--nana-ink); box-shadow: 5px 7px 0 rgba(0,0,0,.13); transition: transform .28s ease, box-shadow .28s ease; }
+.nana-phone-frame:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 7px 11px 0 rgba(0,0,0,.16); }
+.nana-phone-frame .nana-figure { display: flex; justify-content: center; overflow: hidden; border-radius: 16px; background: var(--nana-blue); }
+.nana-phone-frame img { width: 100%; height: auto; max-height: 570px; object-fit: contain; object-position: top; }
+.nana-screen-footnote { display: block; margin: 9px 0 0; color: #294354; font-size: 6px; font-weight: 900; letter-spacing: .8px; text-align: center; }
+.nana-product-note { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1320px; margin: 37px auto 0; padding: 12px 0; border-top: 1px solid rgba(0,0,0,.24); border-bottom: 1px solid rgba(0,0,0,.24); }
+.nana-product-note span { color: #294354; font-size: 7px; font-weight: 900; letter-spacing: 1.1px; }
+.nana-product-note p { margin: 0; font-family: Fredoka, 'Trebuchet MS', sans-serif; font-size: 16px; }
+.nana-product-note b { padding: 0 7px; color: var(--nana-coral); }
+
+/* Final outcome — intentionally preserved */
+.nana-outcome { padding: 30px 7% 0; background: var(--nana-deep-teal); color: var(--nana-paper); }
+.nana-outcome .nana-section-label { border-color: rgba(255,255,255,.25); color: rgba(255,255,255,.72); }
+.nana-outcome .nana-section-label span:first-child { color: var(--nana-yellow); }
+.nana-outcome-content { display: grid; grid-template-columns: 1fr .55fr; column-gap: 8%; align-items: end; max-width: 1440px; margin: 0 auto; padding: 76px 0 82px; }
+.nana-outcome-eyebrow { grid-column: 1 / -1; margin-bottom: 25px; color: var(--nana-yellow); font-size: 8px; font-weight: 900; letter-spacing: 1.3px; }
+.nana-outcome-content h2 { grid-column: 1; color: var(--nana-paper); font-size: clamp(58px, 9.5vw, 132px); }
+.nana-outcome-content h2 i { color: var(--nana-teal); }
+.nana-outcome-summary { max-width: 370px; padding-left: 18px; border-left: 2px solid var(--nana-coral); }
+.nana-outcome-summary p { margin-bottom: 21px; color: rgba(255,255,255,.82); font-size: 11px; line-height: 1.8; }
+.nana-outcome-link { display: inline-flex; gap: 21px; align-items: center; padding: 12px 15px; background: var(--nana-yellow); color: var(--nana-ink) !important; font-size: 8px; font-weight: 900; letter-spacing: .9px; transition: gap .2s ease, background .2s ease; }
+.nana-outcome-link:hover { gap: 29px; background: var(--nana-peach); }
+.nana-outcome-link span { font-size: 16px; }
+.nana-footer { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin: 0 -7%; padding: 18px 6%; background: var(--nana-deep-teal); color: rgba(255,255,255,.78); font-size: 7px; font-weight: 900; letter-spacing: .9px; }
+.nana-footer > a:first-child { font-size: 18px; }
+.nana-footer > a:last-child { transition: color .2s ease; }
+.nana-footer > a:last-child:hover { color: var(--nana-yellow); }
+
+/* Restrained reveal */
+.nana-reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+.nana-reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .nana-page *, .nana-page *::before, .nana-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .nana-reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 980px) {
+  .nana-screen-stage { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 16px; }
+  .nana-screen-item-1 { grid-column: 1 / span 2; margin-top: 15px; }
+  .nana-screen-item-2 { grid-column: 3 / span 2; margin-top: 65px; }
+  .nana-screen-item-3 { grid-column: 5 / span 2; margin-top: 15px; }
+  .nana-screen-item-4 { grid-column: 2 / span 2; margin-top: 15px; }
+  .nana-screen-item-5 { grid-column: 4 / span 2; margin-top: 65px; }
+}
+
+@media (max-width: 760px) {
+  .nana-nav { height: 58px; padding: 0 5%; font-size: 7px; letter-spacing: .55px; }
+  .nana-back span { margin-left: 3px; }
+  .nana-hero { padding: 0 5%; }
+  .nana-hero-topline { min-height: 36px; font-size: 6px; letter-spacing: .65px; }
+  .nana-hero-layout { grid-template-columns: 1fr; gap: 27px; padding: 32px 0 29px; }
+  .nana-hero-copy { padding-left: 2%; }
+  .nana-kicker { margin-bottom: 12px; font-size: 7px; letter-spacing: 1px; }
+  .nana-hero h1 { margin-bottom: 9px; font-size: clamp(94px, 24vw, 170px); }
+  .nana-hero h1 span { top: -3em; font-size: 11px; }
+  .nana-hero-deck { margin-bottom: 10px; font-size: clamp(24px, 6.5vw, 34px); }
+  .nana-intro { max-width: 420px; font-size: 11px; }
+  .nana-hero-spark { top: -7px; right: 5%; }
+  .nana-hero-visual { width: 92%; margin: 0 1% 10px auto; padding: 6px; }
+  .nana-hero-side-note { left: -20px; font-size: 5px; }
+  .nana-cover-index { right: 6px; bottom: -20px; font-size: 6px; }
+  .nana-hero-sticker { right: -15px; top: -16px; width: 66px; font-size: 6px; }
+  .nana-hero-sticker b { font-size: 14px; }
+  .nana-hero-facts { grid-template-columns: 1fr; gap: 9px; padding: 13px 0 16px; }
+  .nana-hero-facts span { flex-direction: row; align-items: baseline; gap: 10px; font-size: 9px; }
+  .nana-hero-facts b { min-width: 78px; font-size: 6px; }
+  .nana-overview, .nana-approach, .nana-identity, .nana-website, .nana-product { padding: 56px 5%; }
+  .nana-section-label { gap: 8px; font-size: 5.5px; letter-spacing: .5px; }
+  .nana-overview-layout { grid-template-columns: 1fr; gap: 23px; padding: 35px 0 28px; }
+  .nana-overview-layout h2, .nana-approach-heading h2, .nana-identity-heading h2, .nana-website-heading h2, .nana-product-heading h2 { font-size: clamp(48px, 12.5vw, 78px); }
+  .nana-overview-copy { margin-left: 4%; }
+  .nana-principles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .nana-principles > span { font-size: 7px; }
+  .nana-principles b { margin-left: 4px; }
+  .nana-principles .nana-principle-note { grid-column: 1 / -1; justify-self: start; font-size: 8px; }
+  .nana-approach-heading { grid-template-columns: 1fr; gap: 17px; padding: 35px 0 25px; }
+  .nana-approach-heading > p { max-width: 430px; font-size: 10px; }
+  .nana-approach-list { grid-template-columns: 1fr; gap: 0; }
+  .nana-approach-list article { grid-template-columns: 27px 1fr; padding: 11px 0; border-top: 1px solid rgba(0,0,0,.2); }
+  .nana-approach-list h3 { font-size: 11px; }
+  .nana-approach-list p { font-size: 9px; }
+  .nana-identity-heading { grid-template-columns: 1fr; gap: 14px; padding: 34px 0 27px; }
+  .nana-identity-heading .nana-section-kicker { margin: 0; font-size: 7px; }
+  .nana-identity-heading h2 { grid-column: auto; }
+  .nana-identity-intro { max-width: 420px; font-size: 10px; }
+  .nana-identity-composition { grid-template-columns: 1fr; gap: 21px; padding-bottom: 24px; }
+  .nana-identity-stack { width: 92%; margin-left: auto; padding-top: 0; }
+  .nana-identity-note { grid-template-columns: .65fr 1.35fr; gap: 12px; }
+  .nana-identity-note p { font-size: 18px; }
+  .nana-logo-board { width: 94%; margin-top: 32px; padding: 7px; }
+  .nana-page figcaption { font-size: 6px; }
+  .nana-website-heading { display: block; padding: 35px 0 23px; }
+  .nana-website-heading > p { max-width: 390px; margin-top: 14px; font-size: 10px; }
+  .nana-website-visual { margin-bottom: 26px; padding: 6px; }
+  .nana-website-caption { font-size: 6px; letter-spacing: .5px; }
+  .nana-product-heading { grid-template-columns: 1fr; gap: 17px; padding: 35px 0 29px; }
+  .nana-product-heading > p { max-width: 420px; margin-left: 4%; font-size: 10px; }
+  .nana-screen-stage { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 25px 10px; }
+  .nana-screen-item-1 { grid-column: 1 / span 3; margin-top: 8px; }
+  .nana-screen-item-2 { grid-column: 4 / span 3; margin-top: 44px; }
+  .nana-screen-item-3 { grid-column: 1 / span 3; margin-top: 0; }
+  .nana-screen-item-4 { grid-column: 4 / span 3; margin-top: 34px; }
+  .nana-screen-item-5 { grid-column: 2 / span 4; margin-top: 0; }
+  .nana-stage-spark-one { top: -14px; right: 5%; }
+  .nana-screen-copy { grid-template-columns: 23px 1fr; min-height: 68px; margin-bottom: 8px; }
+  .nana-screen-copy h3 { font-size: 8px; }
+  .nana-screen-copy p { font-size: 7px; }
+  .nana-phone-frame { width: min(100%, 146px); padding: 4px; border-radius: 20px; }
+  .nana-phone-frame .nana-figure { border-radius: 14px; }
+  .nana-phone-frame img { max-height: 510px; }
+  .nana-screen-footnote { font-size: 5px; }
+  .nana-product-note { align-items: flex-start; flex-direction: column; gap: 5px; margin-top: 30px; }
+  .nana-product-note p { font-size: 14px; }
+  .nana-outcome { padding: 24px 5% 0; }
+  .nana-outcome-content { grid-template-columns: 1fr; gap: 24px; padding: 56px 2% 60px; }
+  .nana-outcome-eyebrow { margin-bottom: 0; font-size: 7px; }
+  .nana-outcome-content h2 { font-size: clamp(52px, 13.5vw, 84px); }
+  .nana-outcome-summary { max-width: 400px; margin-left: 4%; }
+  .nana-footer { flex-wrap: wrap; margin: 0 -5%; padding: 16px 5%; font-size: 6px; }
+}
+
+@media (max-width: 390px) {
+  .nana-hero-topline, .nana-section-label { font-size: 5px; letter-spacing: .35px; }
+  .nana-nav { font-size: 6px; }
+  .nana-hero-layout { gap: 23px; }
+  .nana-screen-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .nana-screen-item-1, .nana-screen-item-2, .nana-screen-item-3, .nana-screen-item-4, .nana-screen-item-5 { grid-column: auto; margin-top: 0; }
+  .nana-screen-item-5 { grid-column: 1 / -1; width: 72%; justify-self: center; }
+  .nana-phone-frame { width: min(100%, 140px); }
+  .nana-phone-frame img { max-height: 475px; }
+  .nana-screen-footnote { letter-spacing: .4px; }
+  .nana-website-caption { align-items: baseline; flex-direction: row; gap: 8px; font-size: 5px; letter-spacing: .3px; }
+}
+
+/* A warmer, more playful product-world finish for Nana. */
+.nana-nav {
+  background: var(--nana-teal);
+  color: var(--nana-ink);
+}
+
+.nana-mark,
+.nana-footer > a:first-child {
+  color: var(--nana-paper) !important;
+}
+
+.nana-back:hover,
+.nana-nav-next:hover {
+  color: var(--nana-yellow);
+}
+
+.nana-hero-visual {
+  border-radius: 30px 30px 54px 30px;
+  box-shadow: 12px 12px 0 var(--nana-teal);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+
+.nana-hero-visual:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 16px 16px 0 var(--nana-coral);
+}
+
+.nana-hero-visual .nana-figure,
+.nana-hero-visual img {
+  border-radius: 22px 22px 46px 22px;
+}
+
+.nana-hero-sticker {
+  border: 0;
+  outline: 2px solid var(--nana-ink);
+  outline-offset: 3px;
+  background: var(--nana-teal);
+  color: var(--nana-ink);
+  transition: transform .3s ease;
+}
+
+.nana-hero-visual:hover .nana-hero-sticker {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+.nana-overview {
+  background: var(--nana-yellow);
+}
+
+.nana-overview-copy {
+  border-left: 0;
+  border-radius: 22px 22px 22px 5px;
+  padding: 22px 24px;
+  background: var(--nana-paper);
+  box-shadow: 7px 7px 0 rgba(67, 47, 47, .12);
+}
+
+.nana-overview-copy p {
+  color: #333D3B;
+}
+
+.nana-principles {
+  border: 0;
+  gap: 12px;
+}
+
+.nana-principles > span:not(.nana-principle-note) {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--nana-paper);
+  color: #297E75;
+}
+
+.nana-principles > span:nth-child(2) { background: var(--nana-blue); }
+.nana-principles > span:nth-child(3) { background: var(--nana-coral); color: var(--nana-paper); }
+
+.nana-approach {
+  position: relative;
+  overflow: hidden;
+  background: var(--nana-teal);
+}
+
+.nana-approach::after {
+  position: absolute;
+  right: -88px;
+  bottom: -156px;
+  width: 300px;
+  aspect-ratio: 1;
+  border: 2px dashed rgba(255,255,255,.62);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.nana-approach-list {
+  position: relative;
+  z-index: 1;
+  gap: 14px;
+  border: 0;
+}
+
+.nana-approach-list article {
+  min-height: 125px;
+  padding: 17px 18px;
+  border-radius: 20px 20px 20px 5px;
+  background: var(--nana-paper);
+  box-shadow: 5px 6px 0 rgba(0,0,0,.1);
+}
+
+.nana-approach-list article:nth-child(2) {
+  transform: translateY(14px);
+  background: var(--nana-yellow);
+}
+
+.nana-approach-list article:nth-child(3) {
+  background: var(--nana-peach);
+}
+
+.nana-approach-list article > span {
+  color: var(--nana-coral);
+}
+
+.nana-identity {
+  background: var(--nana-mint);
+}
+
+.nana-identity::before {
+  background: var(--nana-yellow);
+  opacity: .8;
+}
+
+.nana-moodboard,
+.nana-system,
+.nana-logo-board {
+  padding: 9px;
+  border-radius: 24px 24px 24px 7px;
+  background: var(--nana-paper);
+  box-shadow: 8px 9px 0 rgba(67,47,47,.12);
+}
+
+.nana-moodboard .nana-figure,
+.nana-system .nana-figure,
+.nana-logo-board .nana-figure {
+  border-radius: 17px 17px 17px 5px;
+}
+
+.nana-logo-board {
+  background: var(--nana-yellow);
+}
+
+.nana-identity-note {
+  border-color: rgba(0,0,0,.16);
+}
+
+.nana-website {
+  background: var(--nana-coral);
+}
+
+.nana-website-visual {
+  border-radius: 28px 28px 28px 7px;
+  box-shadow: 12px 12px 0 var(--nana-yellow);
+}
+
+.nana-website-visual .nana-figure,
+.nana-website-visual img {
+  border-radius: 20px 20px 20px 4px;
+}
+
+.nana-product {
+  background: var(--nana-blue);
+}
+
+.nana-product::before,
+.nana-product::after {
+  border-color: rgba(255,255,255,.7);
+}
+
+.nana-phone-frame {
+  padding: 7px;
+  border: 0;
+  border-radius: 25px 25px 25px 8px;
+  background: var(--nana-paper);
+  box-shadow: 7px 8px 0 rgba(66,107,194,.22);
+}
+
+.nana-phone-frame:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 9px 12px 0 rgba(66,107,194,.24);
+}
+
+.nana-phone-frame .nana-figure,
+.nana-phone-frame img {
+  border-radius: 18px 18px 18px 5px;
+}
+
+.nana-screen-item:nth-of-type(odd) .nana-phone-frame {
+  background: var(--nana-yellow);
+}
+
+.nana-screen-item:nth-of-type(even) .nana-phone-frame {
+  background: var(--nana-coral);
+}
+
+.nana-outcome {
+  background: var(--nana-peach);
+  color: var(--nana-ink);
+  padding-top: 22px;
+}
+
+.nana-outcome .nana-section-label {
+  border-color: rgba(0,0,0,.22);
+  color: rgba(0,0,0,.68);
+}
+
+.nana-outcome .nana-section-label span:first-child,
+.nana-outcome-eyebrow {
+  color: #297E75;
+}
+
+.nana-outcome-content h2 {
+  color: var(--nana-ink);
+  font-size: clamp(40px, 5.2vw, 76px);
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+
+.nana-outcome-content h2 i {
+  color: var(--nana-coral);
+}
+
+.nana-outcome-summary {
+  border-color: var(--nana-teal);
+}
+
+.nana-outcome-summary p {
+  margin-bottom: 16px;
+  color: rgba(0,0,0,.78);
+}
+
+.nana-outcome-content {
+  align-items: center;
+  padding: 46px 0 48px;
+}
+
+.nana-outcome-eyebrow {
+  margin-bottom: 14px;
+}
+
+.nana-outcome-link {
+  border-radius: 999px;
+  background: var(--nana-teal);
+  color: var(--nana-ink) !important;
+}
+
+.nana-outcome-link:hover {
+  background: var(--nana-yellow);
+}
+
+.nana-footer {
+  background: var(--nana-teal);
+  color: rgba(0,0,0,.78);
+}
+
+.nana-footer > a:first-child {
+  color: var(--nana-ink) !important;
+}
+
+.nana-footer {
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+.nana-outcome-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nana-outcome-link:hover {
+  gap: 16px;
+}
+
+.nana-outcome-link span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .nana-outcome {
+    padding: 20px 5% 0;
+  }
+
+  .nana-outcome-content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 32px 2% 38px;
+  }
+
+  .nana-outcome-content h2 {
+    font-size: clamp(36px, 10vw, 62px);
+    line-height: .94;
+  }
+
+  .nana-outcome-summary {
+    max-width: 440px;
+    margin-left: 0;
+  }
+
+  .nana-outcome-eyebrow {
+    margin-bottom: 0;
+  }
+
+  .nana-approach-list article:nth-child(2) {
+    transform: none;
+  }
+
+  .nana-overview-copy {
+    padding: 18px;
+  }
+
+  .nana-phone-frame {
+    padding: 5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .nana-outcome-content h2 {
+    font-size: clamp(30px, 9.5vw, 38px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nana-hero-visual,
+  .nana-hero-sticker,
+  .nana-phone-frame {
+    transition: none;
+  }
+}
